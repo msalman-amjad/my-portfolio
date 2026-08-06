@@ -65,6 +65,7 @@ var getHasError = ({ result, errorResetBoundary, throwOnError, query, suspense }
 };
 //#endregion
 //#region node_modules/@tanstack/react-query/build/modern/suspense.js
+var defaultThrowOnError = (_error, query) => query.state.data === void 0;
 var ensureSuspenseTimers = (defaultedOptions) => {
 	if (defaultedOptions.suspense) {
 		const MIN_SUSPENSE_TIME_MS = 1e3;
@@ -125,4 +126,15 @@ function useQuery(options, queryClient) {
 	return useBaseQuery(options, QueryObserver, queryClient);
 }
 //#endregion
-export { QueryClientProvider as n, useQueryClient as r, useQuery as t };
+//#region node_modules/@tanstack/react-query/build/modern/useSuspenseQuery.js
+function useSuspenseQuery(options, queryClient) {
+	return useBaseQuery({
+		...options,
+		enabled: true,
+		suspense: true,
+		throwOnError: defaultThrowOnError,
+		placeholderData: void 0
+	}, QueryObserver, queryClient);
+}
+//#endregion
+export { useQueryClient as i, useQuery as n, QueryClientProvider as r, useSuspenseQuery as t };

@@ -1,15 +1,14 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { t as supabase } from "./client-22bgQ9UQ.mjs";
-import { t as cn } from "./utils-C_uf36nf.mjs";
 import { a as fetchSkills, i as fetchProjects, o as fetchWorkExperience, r as fetchProfile, t as fetchAcademics } from "./portfolio-5DpBF_pN.mjs";
 import { i as require_react } from "../_libs/dnd-kit__accessibility+react.mjs";
-import { h as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { s as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
-import { t as useQuery } from "../_libs/tanstack__react-query.mjs";
-import { n as toast } from "../_libs/sonner.mjs";
+import { n as cn, t as Input } from "./input-CdTd0dHn.mjs";
+import { h as Link } from "../_libs/@tanstack/react-router+[...].mjs";
+import { t as useSuspenseQuery } from "../_libs/tanstack__react-query.mjs";
 import { A as ExternalLink, D as Github, E as GraduationCap, L as Briefcase, M as ChevronRight, N as ChevronLeft, _ as Mail, c as Sparkles, g as Menu, h as MessageCircle, k as FileText, l as Search, m as Moon, o as Sun, p as Phone, t as X, w as Images, x as Linkedin, y as Lock, z as ArrowDown } from "../_libs/lucide-react.mjs";
 import { u as format } from "../_libs/date-fns.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-CcXz7g8o.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-C9TPN8oD.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function useTheme() {
@@ -174,8 +173,12 @@ function useTyping(words, speed = 80, pause = 2500) {
 	return text;
 }
 function Hero({ profile }) {
-	const cleanRolesArray = typeof profile?.roles === "string" ? profile.roles.split(",").map((s) => s.replace(/[[\]"]/g, "").trim()).filter(Boolean) : Array.isArray(profile?.roles) ? profile.roles.map((s) => typeof s === "string" ? s.replace(/[[\]"]/g, "").trim() : s).filter(Boolean) : [];
-	const typed = useTyping(cleanRolesArray.length > 0 ? cleanRolesArray : profile?.title ? [profile.title] : ["Welcome to my portfolio", "Web Developer"]);
+	const cleanRolesArray = (0, import_react.useMemo)(() => {
+		return typeof profile?.roles === "string" ? profile.roles.split(",").map((s) => s.replace(/[[\]"]/g, "").trim()).filter(Boolean) : Array.isArray(profile?.roles) ? profile.roles.map((s) => typeof s === "string" ? s.replace(/[[\]"]/g, "").trim() : s).filter(Boolean) : [];
+	}, [profile?.roles]);
+	const typed = useTyping((0, import_react.useMemo)(() => {
+		return cleanRolesArray.length > 0 ? cleanRolesArray : profile?.title ? [profile.title] : ["Welcome to my portfolio", "Web Developer"];
+	}, [cleanRolesArray, profile?.title]));
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 		id: "home",
 		className: "relative min-h-screen overflow-hidden hero-bg pt-32 pb-20",
@@ -294,15 +297,6 @@ function SocialIcon({ href, label, children }) {
 		})]
 	});
 }
-var Input = import_react.forwardRef(({ className, type, ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-		type,
-		className: cn("flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm", className),
-		ref,
-		...props
-	});
-});
-Input.displayName = "Input";
 function SectionHeader({ kicker, title, subtitle }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "mx-auto mb-12 max-w-2xl text-center",
@@ -322,7 +316,7 @@ function SectionHeader({ kicker, title, subtitle }) {
 		]
 	});
 }
-function EducationSection({ items }) {
+var EducationSection = (0, import_react.memo)(function EducationSection({ items }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 		id: "education",
 		className: "py-24",
@@ -379,8 +373,8 @@ function EducationSection({ items }) {
 			})]
 		})
 	});
-}
-function WorkExperienceSection({ items }) {
+});
+var WorkExperienceSection = (0, import_react.memo)(function WorkExperienceSection({ items }) {
 	if (!items || items.length === 0) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 		id: "work",
@@ -423,8 +417,8 @@ function WorkExperienceSection({ items }) {
 			})]
 		})
 	});
-}
-function SkillsSection({ skills }) {
+});
+var SkillsSection = (0, import_react.memo)(function SkillsSection({ skills }) {
 	if (!skills || skills.length === 0) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 		id: "skills",
@@ -444,8 +438,8 @@ function SkillsSection({ skills }) {
 			})]
 		})
 	});
-}
-function LanguagesSection({ languages }) {
+});
+var LanguagesSection = (0, import_react.memo)(function LanguagesSection({ languages }) {
 	if (!languages || languages.length === 0) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 		id: "languages",
@@ -487,7 +481,7 @@ function LanguagesSection({ languages }) {
 			})]
 		})
 	});
-}
+});
 var getTechArray = (tech) => {
 	if (!tech) return [];
 	if (Array.isArray(tech)) return tech.map((s) => String(s).trim()).filter(Boolean);
@@ -511,14 +505,19 @@ var formatExternalUrl = (url) => {
 function ProjectsSection({ projects }) {
 	const [active, setActive] = (0, import_react.useState)(null);
 	const [categorySearch, setCategorySearch] = (0, import_react.useState)("");
-	const filteredProjects = [...projects].sort((a, b) => {
-		if (!a.project_date) return 1;
-		if (!b.project_date) return -1;
-		return new Date(b.project_date).getTime() - new Date(a.project_date).getTime();
-	}).filter((p) => {
-		if (!categorySearch.trim()) return true;
-		return (p.category?.name || "").toLowerCase().includes(categorySearch.trim().toLowerCase());
-	});
+	const sortedProjects = (0, import_react.useMemo)(() => {
+		return [...projects].sort((a, b) => {
+			if (!a.project_date) return 1;
+			if (!b.project_date) return -1;
+			return new Date(b.project_date).getTime() - new Date(a.project_date).getTime();
+		});
+	}, [projects]);
+	const filteredProjects = (0, import_react.useMemo)(() => {
+		return sortedProjects.filter((p) => {
+			if (!categorySearch.trim()) return true;
+			return (p.category?.name || "").toLowerCase().includes(categorySearch.trim().toLowerCase());
+		});
+	}, [sortedProjects, categorySearch]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		id: "projects",
 		className: "py-24",
@@ -618,7 +617,13 @@ function ProjectsSection({ projects }) {
 	});
 }
 function ProjectModal({ project, onClose }) {
-	const carouselImages = project.project_images?.length ? project.project_images : project.images.length ? project.images : project.cover_image ? [project.cover_image] : [];
+	const carouselImages = (0, import_react.useMemo)(() => {
+		return project.project_images?.length ? project.project_images : project.images.length ? project.images : project.cover_image ? [project.cover_image] : [];
+	}, [
+		project.project_images,
+		project.images,
+		project.cover_image
+	]);
 	const [idx, setIdx] = (0, import_react.useState)(0);
 	const prev = (0, import_react.useCallback)(() => setIdx((i) => (i - 1 + carouselImages.length) % carouselImages.length), [carouselImages.length]);
 	const next = (0, import_react.useCallback)(() => setIdx((i) => (i + 1) % carouselImages.length), [carouselImages.length]);
@@ -868,70 +873,39 @@ function Footer({ profile }) {
 	});
 }
 function Index() {
-	const profile = useQuery({
+	const { data: profile } = useSuspenseQuery({
 		queryKey: ["profile"],
 		queryFn: fetchProfile
 	});
-	const academics = useQuery({
+	const { data: academics } = useSuspenseQuery({
 		queryKey: ["academics"],
 		queryFn: fetchAcademics
 	});
-	const work = useQuery({
+	const { data: work } = useSuspenseQuery({
 		queryKey: ["work"],
 		queryFn: fetchWorkExperience
 	});
-	const skills = useQuery({
+	const { data: skills } = useSuspenseQuery({
 		queryKey: ["skills"],
 		queryFn: fetchSkills
 	});
-	const projects = useQuery({
+	const { data: projects } = useSuspenseQuery({
 		queryKey: ["projects"],
 		queryFn: fetchProjects
-	});
-	(0, import_react.useEffect)(() => {
-		if (profile.isError) toast.error("Failed to load portfolio data. Please check your connection.");
-	}, [profile.isError]);
-	if (profile.isLoading || !profile.data && !profile.isError) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "flex min-h-screen items-center justify-center hero-bg",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "glass rounded-2xl px-6 py-4 text-sm text-muted-foreground",
-			children: "Loading portfolio…"
-		})
-	});
-	if (profile.isError || !profile.data) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "flex min-h-screen items-center justify-center hero-bg px-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "glass-strong max-w-sm rounded-3xl p-8 text-center space-y-3",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-lg font-bold",
-					children: "Unable to load portfolio"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-sm text-muted-foreground",
-					children: "Please check your connection and try again."
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					onClick: () => profile.refetch(),
-					className: "mt-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:scale-[1.02] transition-transform",
-					children: "Retry"
-				})
-			]
-		})
 	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "min-h-screen",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hero, { profile: profile.data }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EducationSection, { items: academics.data ?? [] }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkillsSection, { skills: skills.data ?? [] }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WorkExperienceSection, { items: work.data ?? [] }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProjectsSection, { projects: projects.data ?? [] }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LanguagesSection, { languages: profile.data.languages ?? [] })
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hero, { profile }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EducationSection, { items: academics }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkillsSection, { skills }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WorkExperienceSection, { items: work }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProjectsSection, { projects }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LanguagesSection, { languages: profile.languages ?? [] })
 			] }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Footer, { profile: profile.data })
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Footer, { profile })
 		]
 	});
 }

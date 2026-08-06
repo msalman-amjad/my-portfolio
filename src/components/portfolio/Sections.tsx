@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo, memo } from "react";
 import { format } from "date-fns";
 import {
   GraduationCap,
@@ -37,7 +37,7 @@ function SectionHeader({
   );
 }
 
-export function EducationSection({ items }: { items: Academic[] }) {
+export const EducationSection = memo(function EducationSection({ items }: { items: Academic[] }) {
   return (
     <section id="education" className="py-24">
       <div className="mx-auto max-w-5xl px-4">
@@ -83,9 +83,13 @@ export function EducationSection({ items }: { items: Academic[] }) {
       </div>
     </section>
   );
-}
+});
 
-export function WorkExperienceSection({ items }: { items: WorkExperience[] }) {
+export const WorkExperienceSection = memo(function WorkExperienceSection({
+  items,
+}: {
+  items: WorkExperience[];
+}) {
   if (!items || items.length === 0) return null;
   return (
     <section id="work" className="py-24">
@@ -123,9 +127,9 @@ export function WorkExperienceSection({ items }: { items: WorkExperience[] }) {
       </div>
     </section>
   );
-}
+});
 
-export function SkillsSection({ skills }: { skills: Skill[] }) {
+export const SkillsSection = memo(function SkillsSection({ skills }: { skills: Skill[] }) {
   if (!skills || skills.length === 0) return null;
   return (
     <section id="skills" className="py-24">
@@ -149,10 +153,9 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
       </div>
     </section>
   );
-}
+});
 
-
-export function LanguagesSection({
+export const LanguagesSection = memo(function LanguagesSection({
   languages,
 }: {
   languages: { name: string; proficiency: string; percentage: number }[];
@@ -192,7 +195,7 @@ export function LanguagesSection({
       </div>
     </section>
   );
-}
+});
 
 const getTechArray = (tech: any): string[] => {
   if (!tech) return [];
@@ -207,7 +210,10 @@ const getTechArray = (tech: any): string[] => {
         // fall through to comma-split
       }
     }
-    return trimmed.split(",").map((s) => s.trim()).filter(Boolean);
+    return trimmed
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
   }
   return [];
 };
@@ -224,17 +230,21 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState<Project | null>(null);
   const [categorySearch, setCategorySearch] = useState("");
 
-  const sortedProjects = [...projects].sort((a, b) => {
-    if (!a.project_date) return 1;
-    if (!b.project_date) return -1;
-    return new Date(b.project_date).getTime() - new Date(a.project_date).getTime();
-  });
+  const sortedProjects = useMemo(() => {
+    return [...projects].sort((a, b) => {
+      if (!a.project_date) return 1;
+      if (!b.project_date) return -1;
+      return new Date(b.project_date).getTime() - new Date(a.project_date).getTime();
+    });
+  }, [projects]);
 
-  const filteredProjects = sortedProjects.filter((p) => {
-    if (!categorySearch.trim()) return true;
-    const catName = p.category?.name || "";
-    return catName.toLowerCase().includes(categorySearch.trim().toLowerCase());
-  });
+  const filteredProjects = useMemo(() => {
+    return sortedProjects.filter((p) => {
+      if (!categorySearch.trim()) return true;
+      const catName = p.category?.name || "";
+      return catName.toLowerCase().includes(categorySearch.trim().toLowerCase());
+    });
+  }, [sortedProjects, categorySearch]);
 
   return (
     <section id="projects" className="py-24">
@@ -267,7 +277,9 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                 onClick={() => setActive(p)}
                 tabIndex={0}
                 role="button"
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setActive(p); }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") setActive(p);
+                }}
                 className="glass card-hover group overflow-hidden rounded-2xl text-left cursor-pointer"
               >
                 <div className="relative aspect-video overflow-hidden">
@@ -286,34 +298,34 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                     <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur">
                       <Images className="h-3 w-3" /> {carouselImages.length}
                     </span>
-                    )}
-                  </div>
-                  <div className="p-6">
-                    {p.category && (
-                      <span className="inline-block mb-3 rounded-full bg-primary/10 text-primary border border-primary/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest">
-                        {p.category.name}
-                      </span>
-                    )}
-                    {p.project_date && (
-                      <span className="inline-block mb-3 ml-2 rounded-full bg-secondary text-secondary-foreground border border-secondary/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest">
-                        {format(new Date(p.project_date), "MMM d, yyyy")}
-                      </span>
-                    )}
-                    <h3 className="text-xl font-bold group-hover:text-primary transition-colors">
-                      {p.title}
-                    </h3>
-                    <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">
-                    {p.description}
-                  </p>
+                  )}
+                </div>
+                <div className="p-6">
+                  {p.category && (
+                    <span className="inline-block mb-3 rounded-full bg-primary/10 text-primary border border-primary/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest">
+                      {p.category.name}
+                    </span>
+                  )}
+                  {p.project_date && (
+                    <span className="inline-block mb-3 ml-2 rounded-full bg-secondary text-secondary-foreground border border-secondary/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest">
+                      {format(new Date(p.project_date), "MMM d, yyyy")}
+                    </span>
+                  )}
+                  <h3 className="text-xl font-bold group-hover:text-primary transition-colors">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{p.description}</p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    {getTechArray(p.technologies).slice(0, 4).map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground"
-                      >
-                        {t}
-                      </span>
-                    ))}
+                    {getTechArray(p.technologies)
+                      .slice(0, 4)
+                      .map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground"
+                        >
+                          {t}
+                        </span>
+                      ))}
                   </div>
                   <div className="mt-4 flex items-center gap-3 text-xs">
                     {p.live_url && (
@@ -344,13 +356,15 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
 
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   // Use project_images first, fall back to images array, then cover_image
-  const carouselImages = project.project_images?.length
-    ? project.project_images
-    : project.images.length
-      ? project.images
-      : project.cover_image
-        ? [project.cover_image]
-        : [];
+  const carouselImages = useMemo(() => {
+    return project.project_images?.length
+      ? project.project_images
+      : project.images.length
+        ? project.images
+        : project.cover_image
+          ? [project.cover_image]
+          : [];
+  }, [project.project_images, project.images, project.cover_image]);
 
   const [idx, setIdx] = useState(0);
 
@@ -478,9 +492,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             ))}
           </div>
 
-          <p className="whitespace-pre-line leading-relaxed text-sm">
-            {project.description}
-          </p>
+          <p className="whitespace-pre-line leading-relaxed text-sm">{project.description}</p>
 
           {/* ── LinkedIn Walkthrough Video Link ──────────────────────────── */}
           {project.linkedin_video_url && (
@@ -494,7 +506,9 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                 <Linkedin className="h-5 w-5" />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-semibold text-[#0A66C2]">View {project.title} LinkedIn Walkthrough</p>
+                <p className="text-sm font-semibold text-[#0A66C2]">
+                  View {project.title} LinkedIn Walkthrough
+                </p>
                 <p className="text-xs text-muted-foreground mt-0.5">
                   To view the walkthrough video please visit my LinkedIn post →
                 </p>

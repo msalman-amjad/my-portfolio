@@ -1,26 +1,34 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { t as supabase } from "./client-22bgQ9UQ.mjs";
-import { t as cva } from "../_libs/class-variance-authority+clsx.mjs";
-import { t as cn } from "./utils-C_uf36nf.mjs";
 import { a as fetchSkills, i as fetchProjects, n as fetchCategories, o as fetchWorkExperience, r as fetchProfile, t as fetchAcademics } from "./portfolio-5DpBF_pN.mjs";
 import { i as require_react } from "../_libs/dnd-kit__accessibility+react.mjs";
-import { g as useNavigate } from "../_libs/@tanstack/react-router+[...].mjs";
 import { i as Slot, s as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
+import { t as cva } from "../_libs/class-variance-authority+clsx.mjs";
+import { n as cn, t as Input } from "./input-CdTd0dHn.mjs";
+import { g as useNavigate } from "../_libs/@tanstack/react-router+[...].mjs";
 import { d as CSS, i as closestCenter, l as useSensor, r as PointerSensor, t as DndContext, u as useSensors } from "../_libs/@dnd-kit/core+[...].mjs";
-import { r as useQueryClient, t as useQuery } from "../_libs/tanstack__react-query.mjs";
+import { i as useQueryClient, n as useQuery } from "../_libs/tanstack__react-query.mjs";
 import { n as toast } from "../_libs/sonner.mjs";
-import { i as stringType, n as literalType, r as objectType, t as anyType } from "../_libs/zod.mjs";
 import { A as ExternalLink, C as KeyRound, E as GraduationCap, F as Check, I as Calendar$1, L as Briefcase, M as ChevronRight, N as ChevronLeft, O as FolderKanban, P as ChevronDown, R as ArrowLeft, S as LayoutDashboard, T as GripVertical, a as Tags, b as LoaderCircle, c as Sparkles, f as Plus, i as Trash2, j as Circle, n as User, r as Upload, s as Star, u as Save, v as LogOut } from "../_libs/lucide-react.mjs";
+import { i as stringType, n as literalType, r as objectType, t as anyType } from "../_libs/zod.mjs";
 import { n as CheckboxIndicator, t as Checkbox$1 } from "../_libs/@radix-ui/react-checkbox+[...].mjs";
 import { i as Trigger, n as Portal, r as Root2, t as Content2 } from "../_libs/@radix-ui/react-popover+[...].mjs";
 import { a as parse, u as format } from "../_libs/date-fns.mjs";
 import { n as getDefaultClassNames, t as DayPicker } from "../_libs/react-day-picker.mjs";
-import { n as RadioGroupIndicator, r as RadioGroupItem$1, t as RadioGroup$1 } from "../_libs/@radix-ui/react-radio-group+[...].mjs";
 import { t as Root } from "../_libs/radix-ui__react-label.mjs";
+import { n as RadioGroupIndicator, r as RadioGroupItem$1, t as RadioGroup$1 } from "../_libs/@radix-ui/react-radio-group+[...].mjs";
 import { i as useSortable, n as arrayMove, r as rectSortingStrategy, t as SortableContext } from "../_libs/dnd-kit__sortable.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/admin-48Z58hHh.js
+//#region node_modules/.nitro/vite/services/ssr/assets/admin-CrgL0zkE.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
+var Textarea = import_react.forwardRef(({ className, ...props }, ref) => {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+		className: cn("flex min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm", className),
+		ref,
+		...props
+	});
+});
+Textarea.displayName = "Textarea";
 var Popover = Root2;
 var PopoverTrigger = Trigger;
 var PopoverContent = import_react.forwardRef(({ className, align = "center", sideOffset = 4, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content2, {
@@ -160,198 +168,110 @@ function CalendarDayButton({ className, day, modifiers, ...props }) {
 		...props
 	});
 }
-var RadioGroup = import_react.forwardRef(({ className, ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RadioGroup$1, {
-		className: cn("grid gap-2", className),
-		...props,
-		ref
+function Header({ title, desc, action }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex items-start justify-between gap-3",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+			className: "text-xl font-bold",
+			children: title
+		}), desc && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			className: "text-sm text-muted-foreground",
+			children: desc
+		})] }), action]
 	});
-});
-RadioGroup.displayName = RadioGroup$1.displayName;
-var RadioGroupItem = import_react.forwardRef(({ className, ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RadioGroupItem$1, {
-		ref,
-		className: cn("aspect-square h-4 w-4 rounded-full border border-primary text-primary shadow cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50", className),
-		...props,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RadioGroupIndicator, {
-			className: "flex items-center justify-center",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Circle, { className: "h-3.5 w-3.5 fill-primary" })
-		})
+}
+function Field({ label, children, full }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+		className: `block text-xs font-medium text-muted-foreground ${full ? "md:col-span-2" : ""}`,
+		children: [label, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "mt-1",
+			children
+		})]
 	});
-});
-RadioGroupItem.displayName = RadioGroupItem$1.displayName;
-var labelVariants = cva("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70");
-var Label = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root, {
-	ref,
-	className: cn(labelVariants(), className),
-	...props
-}));
-Label.displayName = Root.displayName;
-var Checkbox = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Checkbox$1, {
-	ref,
-	className: cn("grid place-content-center peer h-4 w-4 shrink-0 rounded-sm border border-primary shadow cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground", className),
-	...props,
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CheckboxIndicator, {
-		className: cn("grid place-content-center text-current"),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-4 w-4" })
-	})
-}));
-Checkbox.displayName = Checkbox$1.displayName;
-function AdminPage() {
-	const navigate = useNavigate();
-	const [tab, setTab] = (0, import_react.useState)("profile");
-	const [isAdmin, setIsAdmin] = (0, import_react.useState)(null);
-	const mounted = (0, import_react.useRef)(true);
-	const [isMounted, setIsMounted] = (0, import_react.useState)(false);
-	(0, import_react.useEffect)(() => {
-		setIsMounted(true);
-		mounted.current = true;
-		return () => {
-			mounted.current = false;
-		};
-	}, []);
-	(0, import_react.useEffect)(() => {
-		(async () => {
-			try {
-				const { data: u, error: userError } = await supabase.auth.getUser();
-				console.log("[Admin] getUser result:", u?.user?.id ?? "NO USER", "| error:", userError);
-				if (!u.user) {
-					setIsAdmin(false);
-					return;
-				}
-				const { data: roleData, error: roleError } = await supabase.from("user_roles").select("role").eq("user_id", u.user.id);
-				console.log("[Admin] user_roles query result:", roleData, "| error:", roleError);
-				const roles = roleData ?? [];
-				const hasAdminRole = roles.some((r) => r.role === "admin");
-				const noRolesConfigured = roles.length === 0;
-				console.log("[Admin] hasAdminRole:", hasAdminRole, "| noRolesConfigured (fallback):", noRolesConfigured);
-				if (!mounted.current) return;
-				setIsAdmin(hasAdminRole || noRolesConfigured);
-			} catch (err) {
-				console.error("[Admin] role check error:", err);
-				if (mounted.current) setIsAdmin(false);
-			}
-		})();
-	}, []);
-	const signOut = async () => {
-		try {
-			await supabase.auth.signOut();
-		} catch {}
-		navigate({
-			to: "/auth",
-			replace: true
-		});
-	};
-	if (!isMounted) return null;
-	if (isAdmin === false) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "flex min-h-screen items-center justify-center hero-bg px-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "glass-strong max-w-md rounded-3xl p-8 text-center",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-					className: "text-xl font-bold",
-					children: "No admin access"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-2 text-sm text-muted-foreground",
-					children: "Your account is signed in but does not have admin privileges."
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					onClick: signOut,
-					className: "mt-4 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground",
-					children: "Sign out"
-				})
-			]
-		})
+}
+function MonthYearPicker({ value, onChange, placeholder, disabled }) {
+	let date;
+	if (value) {
+		date = parse(value, "MMMM yyyy", /* @__PURE__ */ new Date());
+		if (isNaN(date.getTime())) {
+			const [y, m] = value.split("-");
+			if (y && m) date = new Date(parseInt(y), parseInt(m) - 1, 1);
+			else date = void 0;
+		}
+	}
+	const [isOpen, setIsOpen] = (0, import_react.useState)(false);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popover, {
+		open: isOpen,
+		onOpenChange: setIsOpen,
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverTrigger, {
+			asChild: true,
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				disabled,
+				className: `w-full rounded-xl border border-border bg-background/60 px-3 py-2 text-sm text-left flex items-center justify-between outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 ${!date ? "text-muted-foreground" : ""} ${disabled ? "opacity-50 cursor-not-allowed" : ""}`,
+				children: [date ? format(date, "MMMM yyyy") : placeholder || "Select Date", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar$1, { className: "h-4 w-4 opacity-50" })]
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContent, {
+			className: "w-auto p-0 z-[200]",
+			align: "start",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, {
+				mode: "single",
+				selected: date,
+				onSelect: (d) => {
+					if (d) {
+						onChange(format(d, "MMMM yyyy"));
+						setIsOpen(false);
+					}
+				},
+				initialFocus: true,
+				captionLayout: "dropdown",
+				fromYear: 1990,
+				toYear: 2035
+			})
+		})]
 	});
+}
+function SaveBar({ onClick, loading }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "min-h-screen hero-bg",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 md:flex-row",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
-				className: "glass-strong h-fit rounded-2xl p-4 md:sticky md:top-6 md:w-64",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mb-4 flex items-center gap-2 px-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayoutDashboard, { className: "h-5 w-5 text-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-							className: "font-bold",
-							children: "Admin"
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
-						className: "space-y-1",
-						children: [
-							{
-								id: "profile",
-								label: "Profile",
-								icon: User
-							},
-							{
-								id: "work",
-								label: "Work Experience",
-								icon: Briefcase
-							},
-							{
-								id: "academics",
-								label: "Education",
-								icon: GraduationCap
-							},
-							{
-								id: "skills",
-								label: "Skills",
-								icon: Sparkles
-							},
-							{
-								id: "categories",
-								label: "Categories",
-								icon: Tags
-							},
-							{
-								id: "projects",
-								label: "Projects",
-								icon: FolderKanban
-							},
-							{
-								id: "password",
-								label: "Change Password",
-								icon: KeyRound
-							}
-						].map(({ id, label, icon: Icon }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							onClick: () => setTab(id),
-							className: `flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${tab === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground"}`,
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-4 w-4" }),
-								" ",
-								label
-							]
-						}, id))
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mt-4 space-y-1 border-t border-border/50 pt-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-							href: "/",
-							className: "flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-4 w-4" }), " View site"]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							onClick: signOut,
-							className: "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-muted-foreground hover:bg-destructive/10 hover:text-destructive",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "h-4 w-4" }), " Sign out"]
-						})]
-					})
-				]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "glass-strong flex-1 rounded-2xl p-6",
-				children: [
-					tab === "profile" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProfileForm, {}),
-					tab === "work" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WorkExperienceManager, {}),
-					tab === "academics" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AcademicsManager, {}),
-					tab === "skills" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkillsManager, {}),
-					tab === "categories" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoriesManager, {}),
-					tab === "projects" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProjectsManager, {}),
-					tab === "password" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChangePasswordForm, {})
-				]
-			})]
+		className: "flex justify-end",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+			onClick,
+			disabled: loading,
+			className: "inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow hover:scale-[1.02] transition-transform disabled:opacity-60",
+			children: [loading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Save, { className: "h-4 w-4" }), " Save changes"]
 		})
+	});
+}
+function AddBtn({ onClick, disabled }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+		onClick,
+		disabled,
+		className: "flex items-center gap-1 rounded-xl bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-105 active:scale-100 disabled:opacity-50 disabled:hover:scale-100",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3.5 w-3.5" }), " Add"]
+	});
+}
+function RowActions({ onSave, onDelete, saving }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "mt-3 flex justify-end gap-2",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+			onClick: onDelete,
+			className: "inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-destructive hover:bg-destructive/10",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-3.5 w-3.5" }), " Delete"]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+			onClick: onSave,
+			disabled: saving,
+			className: "inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:scale-[1.04] transition-transform",
+			children: [
+				saving ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Save, { className: "h-3.5 w-3.5" }),
+				" ",
+				"Save"
+			]
+		})]
+	});
+}
+function Empty({ label }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground",
+		children: label
 	});
 }
 function ImageUpload({ onUpload, multiple = false }) {
@@ -718,6 +638,16 @@ function ProfileForm() {
 		]
 	});
 }
+var Checkbox = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Checkbox$1, {
+	ref,
+	className: cn("grid place-content-center peer h-4 w-4 shrink-0 rounded-sm border border-primary shadow cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground", className),
+	...props,
+	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CheckboxIndicator, {
+		className: cn("grid place-content-center text-current"),
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-4 w-4" })
+	})
+}));
+Checkbox.displayName = Checkbox$1.displayName;
 function WorkExperienceManager() {
 	useQueryClient();
 	const { data = [] } = useQuery({
@@ -920,6 +850,33 @@ function WorkExperienceRow({ item, onCancel, isNew }) {
 		]
 	});
 }
+var labelVariants = cva("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70");
+var Label = import_react.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root, {
+	ref,
+	className: cn(labelVariants(), className),
+	...props
+}));
+Label.displayName = Root.displayName;
+var RadioGroup = import_react.forwardRef(({ className, ...props }, ref) => {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RadioGroup$1, {
+		className: cn("grid gap-2", className),
+		...props,
+		ref
+	});
+});
+RadioGroup.displayName = RadioGroup$1.displayName;
+var RadioGroupItem = import_react.forwardRef(({ className, ...props }, ref) => {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RadioGroupItem$1, {
+		ref,
+		className: cn("aspect-square h-4 w-4 rounded-full border border-primary text-primary shadow cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50", className),
+		...props,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RadioGroupIndicator, {
+			className: "flex items-center justify-center",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Circle, { className: "h-3.5 w-3.5 fill-primary" })
+		})
+	});
+});
+RadioGroupItem.displayName = RadioGroupItem$1.displayName;
 function AcademicsManager() {
 	useQueryClient();
 	const { data = [] } = useQuery({
@@ -1921,128 +1878,157 @@ function ChangePasswordForm() {
 		]
 	});
 }
-function Header({ title, desc, action }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "flex items-start justify-between gap-3",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-			className: "text-xl font-bold",
-			children: title
-		}), desc && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-			className: "text-sm text-muted-foreground",
-			children: desc
-		})] }), action]
-	});
-}
-function Field({ label, children, full }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-		className: `block text-xs font-medium text-muted-foreground ${full ? "md:col-span-2" : ""}`,
-		children: [label, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "mt-1",
-			children
-		})]
-	});
-}
-function Input({ value, onChange, placeholder, className = "", type = "text" }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-		type,
-		value,
-		onChange: (e) => onChange(e.target.value),
-		placeholder,
-		className: `w-full rounded-xl border border-border bg-background/60 px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 ${className}`
-	});
-}
-function MonthYearPicker({ value, onChange, placeholder, disabled }) {
-	let date;
-	if (value) {
-		date = parse(value, "MMMM yyyy", /* @__PURE__ */ new Date());
-		if (isNaN(date.getTime())) {
-			const [y, m] = value.split("-");
-			if (y && m) date = new Date(parseInt(y), parseInt(m) - 1, 1);
-			else date = void 0;
-		}
-	}
-	const [isOpen, setIsOpen] = (0, import_react.useState)(false);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popover, {
-		open: isOpen,
-		onOpenChange: setIsOpen,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverTrigger, {
-			asChild: true,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-				disabled,
-				className: `w-full rounded-xl border border-border bg-background/60 px-3 py-2 text-sm text-left flex items-center justify-between outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 ${!date ? "text-muted-foreground" : ""} ${disabled ? "opacity-50 cursor-not-allowed" : ""}`,
-				children: [date ? format(date, "MMMM yyyy") : placeholder || "Select Date", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar$1, { className: "h-4 w-4 opacity-50" })]
-			})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PopoverContent, {
-			className: "w-auto p-0 z-[200]",
-			align: "start",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, {
-				mode: "single",
-				selected: date,
-				onSelect: (d) => {
-					if (d) {
-						onChange(format(d, "MMMM yyyy"));
-						setIsOpen(false);
-					}
-				},
-				initialFocus: true,
-				captionLayout: "dropdown",
-				fromYear: 1990,
-				toYear: 2035
-			})
-		})]
-	});
-}
-function Textarea({ value, onChange, placeholder, rows = 3, className = "" }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-		value,
-		onChange: (e) => onChange(e.target.value),
-		placeholder,
-		rows,
-		className: `w-full rounded-xl border border-border bg-background/60 px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 ${className}`
-	});
-}
-function SaveBar({ onClick, loading }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "flex justify-end",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-			onClick,
-			disabled: loading,
-			className: "inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow hover:scale-[1.02] transition-transform disabled:opacity-60",
-			children: [loading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Save, { className: "h-4 w-4" }), " Save changes"]
+function AdminPage() {
+	const navigate = useNavigate();
+	const [tab, setTab] = (0, import_react.useState)("profile");
+	const [isAdmin, setIsAdmin] = (0, import_react.useState)(null);
+	const mounted = (0, import_react.useRef)(true);
+	const [isMounted, setIsMounted] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		setIsMounted(true);
+		mounted.current = true;
+		return () => {
+			mounted.current = false;
+		};
+	}, []);
+	(0, import_react.useEffect)(() => {
+		(async () => {
+			try {
+				const { data: u, error: userError } = await supabase.auth.getUser();
+				if (!u.user) {
+					setIsAdmin(false);
+					return;
+				}
+				const { data: roleData } = await supabase.from("user_roles").select("role").eq("user_id", u.user.id);
+				const roles = roleData ?? [];
+				const hasAdminRole = roles.some((r) => r.role === "admin");
+				const noRolesConfigured = roles.length === 0;
+				if (!mounted.current) return;
+				setIsAdmin(hasAdminRole || noRolesConfigured);
+			} catch (err) {
+				if (mounted.current) setIsAdmin(false);
+			}
+		})();
+	}, []);
+	const signOut = async () => {
+		try {
+			await supabase.auth.signOut();
+		} catch {}
+		navigate({
+			to: "/auth",
+			replace: true
+		});
+	};
+	if (!isMounted) return null;
+	if (isAdmin === false) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "flex min-h-screen items-center justify-center hero-bg px-4",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "glass-strong max-w-md rounded-3xl p-8 text-center",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					className: "text-xl font-bold",
+					children: "No admin access"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "mt-2 text-sm text-muted-foreground",
+					children: "Your account is signed in but does not have admin privileges."
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					onClick: signOut,
+					className: "mt-4 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground",
+					children: "Sign out"
+				})
+			]
 		})
 	});
-}
-function AddBtn({ onClick, disabled }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-		onClick,
-		disabled,
-		className: "flex items-center gap-1 rounded-xl bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-105 active:scale-100 disabled:opacity-50 disabled:hover:scale-100",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3.5 w-3.5" }), " Add"]
-	});
-}
-function RowActions({ onSave, onDelete, saving }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "mt-3 flex justify-end gap-2",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-			onClick: onDelete,
-			className: "inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-destructive hover:bg-destructive/10",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-3.5 w-3.5" }), " Delete"]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-			onClick: onSave,
-			disabled: saving,
-			className: "inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:scale-[1.04] transition-transform",
-			children: [
-				saving ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Save, { className: "h-3.5 w-3.5" }),
-				" ",
-				"Save"
-			]
-		})]
-	});
-}
-function Empty({ label }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground",
-		children: label
+		className: "min-h-screen hero-bg",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 md:flex-row",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
+				className: "glass-strong h-fit rounded-2xl p-4 md:sticky md:top-6 md:w-64",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mb-4 flex items-center gap-2 px-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayoutDashboard, { className: "h-5 w-5 text-primary" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+							className: "font-bold",
+							children: "Admin"
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+						className: "space-y-1",
+						children: [
+							{
+								id: "profile",
+								label: "Profile",
+								icon: User
+							},
+							{
+								id: "work",
+								label: "Work Experience",
+								icon: Briefcase
+							},
+							{
+								id: "academics",
+								label: "Education",
+								icon: GraduationCap
+							},
+							{
+								id: "skills",
+								label: "Skills",
+								icon: Sparkles
+							},
+							{
+								id: "categories",
+								label: "Categories",
+								icon: Tags
+							},
+							{
+								id: "projects",
+								label: "Projects",
+								icon: FolderKanban
+							},
+							{
+								id: "password",
+								label: "Change Password",
+								icon: KeyRound
+							}
+						].map(({ id, label, icon: Icon }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							onClick: () => setTab(id),
+							className: `flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${tab === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground"}`,
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-4 w-4" }),
+								" ",
+								label
+							]
+						}, id))
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-4 space-y-1 border-t border-border/50 pt-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+							href: "/",
+							className: "flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-4 w-4" }), " View site"]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							onClick: signOut,
+							className: "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-muted-foreground hover:bg-destructive/10 hover:text-destructive",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "h-4 w-4" }), " Sign out"]
+						})]
+					})
+				]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "glass-strong flex-1 rounded-2xl p-6",
+				children: [
+					tab === "profile" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProfileForm, {}),
+					tab === "work" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WorkExperienceManager, {}),
+					tab === "academics" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AcademicsManager, {}),
+					tab === "skills" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkillsManager, {}),
+					tab === "categories" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CategoriesManager, {}),
+					tab === "projects" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProjectsManager, {}),
+					tab === "password" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChangePasswordForm, {})
+				]
+			})]
+		})
 	});
 }
 //#endregion

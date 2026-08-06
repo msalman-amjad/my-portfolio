@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-DwxUpnNQ.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-C2MXwsvh.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "C:/Users/786/Desktop/portfoliio/my-portfolio/src/routes/__root.tsx",
@@ -8,20 +8,21 @@ var tsrStartManifest = () => ({ routes: {
 			"/auth",
 			"/cv"
 		],
-		preloads: ["/assets/index-Di5ipCIq.js", "/assets/useRouter-CXJd0Kh0.js"],
+		preloads: ["/assets/index-Cmf3AGfN.js", "/assets/useRouter-CXJd0Kh0.js"],
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-Di5ipCIq.js"
+			src: "/assets/index-Cmf3AGfN.js"
 		} }]
 	},
 	"/": {
 		filePath: "C:/Users/786/Desktop/portfoliio/my-portfolio/src/routes/index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/routes-D5SnEXLb.js",
-			"/assets/portfolio-BTIpWDvx.js",
-			"/assets/utils-Dy_UQ1gk.js",
+			"/assets/routes-BI9j_mnE.js",
+			"/assets/format-CktATv8r.js",
+			"/assets/useSuspenseQuery-Dt1U1AiU.js",
+			"/assets/input-C1dX2EaQ.js",
 			"/assets/createLucideIcon-BasiZeVS.js",
 			"/assets/lock-CWnrYKXt.js"
 		]
@@ -29,14 +30,15 @@ var tsrStartManifest = () => ({ routes: {
 	"/_authenticated": {
 		filePath: "C:/Users/786/Desktop/portfoliio/my-portfolio/src/routes/_authenticated/route.tsx",
 		children: ["/_authenticated/admin"],
-		preloads: ["/assets/route-CzR0FgiP.js"]
+		preloads: ["/assets/route-CxOFdOmx.js"]
 	},
 	"/auth": {
 		filePath: "C:/Users/786/Desktop/portfoliio/my-portfolio/src/routes/auth.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/auth-S1Km97fT.js",
-			"/assets/loader-circle-BHuqgqR1.js",
+			"/assets/auth-XlViEWoI.js",
+			"/assets/arrow-left-CKTOVQ0d.js",
+			"/assets/loader-circle-tjYSHIag.js",
 			"/assets/lock-CWnrYKXt.js"
 		]
 	},
@@ -44,21 +46,23 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Users/786/Desktop/portfoliio/my-portfolio/src/routes/cv.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/cv-Dy5EncCg.js",
-			"/assets/portfolio-BTIpWDvx.js",
+			"/assets/cv-DeTYJYDC.js",
+			"/assets/format-CktATv8r.js",
+			"/assets/useSuspenseQuery-Dt1U1AiU.js",
 			"/assets/createLucideIcon-BasiZeVS.js",
-			"/assets/loader-circle-BHuqgqR1.js"
+			"/assets/arrow-left-CKTOVQ0d.js"
 		]
 	},
 	"/_authenticated/admin": {
 		filePath: "C:/Users/786/Desktop/portfoliio/my-portfolio/src/routes/_authenticated/admin.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/admin-DbO6_PS9.js",
-			"/assets/portfolio-BTIpWDvx.js",
-			"/assets/utils-Dy_UQ1gk.js",
+			"/assets/admin-DSulDu__.js",
+			"/assets/format-CktATv8r.js",
+			"/assets/input-C1dX2EaQ.js",
 			"/assets/createLucideIcon-BasiZeVS.js",
-			"/assets/loader-circle-BHuqgqR1.js"
+			"/assets/arrow-left-CKTOVQ0d.js",
+			"/assets/loader-circle-tjYSHIag.js"
 		]
 	}
 } });

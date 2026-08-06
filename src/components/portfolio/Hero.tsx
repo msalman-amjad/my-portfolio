@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Download, Github, Linkedin, ArrowDown, FileText } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { Profile } from "@/lib/portfolio";
@@ -39,8 +39,8 @@ function useTyping(words: string[], speed = 80, pause = 2500) {
 }
 
 export function Hero({ profile }: { profile: Profile }) {
-  const cleanRolesArray =
-    typeof profile?.roles === "string"
+  const cleanRolesArray = useMemo(() => {
+    return typeof profile?.roles === "string"
       ? profile.roles
           .split(",")
           .map((s) => s.replace(/[[\]"]/g, "").trim())
@@ -50,13 +50,15 @@ export function Hero({ profile }: { profile: Profile }) {
             .map((s) => (typeof s === "string" ? s.replace(/[[\]"]/g, "").trim() : s))
             .filter(Boolean)
         : [];
+  }, [profile?.roles]);
 
-  const typingWords =
-    cleanRolesArray.length > 0
+  const typingWords = useMemo(() => {
+    return cleanRolesArray.length > 0
       ? cleanRolesArray
       : profile?.title
         ? [profile.title]
         : ["Welcome to my portfolio", "Web Developer"];
+  }, [cleanRolesArray, profile?.title]);
 
   const typed = useTyping(typingWords);
 

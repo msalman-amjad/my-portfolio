@@ -1,13 +1,13 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { t as supabase } from "./client-22bgQ9UQ.mjs";
+import { a as fetchSkills, i as fetchProjects, o as fetchWorkExperience, r as fetchProfile, t as fetchAcademics } from "./portfolio-5DpBF_pN.mjs";
 import { i as require_react } from "../_libs/dnd-kit__accessibility+react.mjs";
-import { _ as useRouter, c as HeadContent, d as Outlet, f as lazyRouteComponent, h as Link, k as redirect, m as createRootRouteWithContext, p as createFileRoute, s as Scripts, u as createRouter } from "../_libs/@tanstack/react-router+[...].mjs";
 import { s as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
+import { _ as useRouter, c as HeadContent, d as Outlet, f as lazyRouteComponent, h as Link, k as redirect, m as createRootRouteWithContext, p as createFileRoute, s as Scripts, u as createRouter } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-import { n as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
+import { r as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
 import { t as Toaster } from "../_libs/sonner.mjs";
-import { i as stringType, n as literalType, r as objectType, t as anyType } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-k3pqkAGg.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-CBEBfgR6.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var styles_default = "/assets/styles-DpWqWtNY.css";
@@ -164,12 +164,36 @@ function RootComponent() {
 		})]
 	});
 }
-var $$splitComponentImporter$4 = () => import("./cv-CLpY88Ai.mjs");
+var $$splitComponentImporter$4 = () => import("./cv-CWOxtbbk.mjs");
 var Route$4 = createFileRoute("/cv")({
 	head: () => ({ meta: [{ title: "CV / Resume" }, {
 		name: "description",
 		content: "Professional CV"
 	}] }),
+	loader: async ({ context: { queryClient } }) => {
+		await Promise.all([
+			queryClient.ensureQueryData({
+				queryKey: ["profile"],
+				queryFn: fetchProfile
+			}),
+			queryClient.ensureQueryData({
+				queryKey: ["academics"],
+				queryFn: fetchAcademics
+			}),
+			queryClient.ensureQueryData({
+				queryKey: ["work"],
+				queryFn: fetchWorkExperience
+			}),
+			queryClient.ensureQueryData({
+				queryKey: ["skills"],
+				queryFn: fetchSkills
+			}),
+			queryClient.ensureQueryData({
+				queryKey: ["projects"],
+				queryFn: fetchProjects
+			})
+		]);
+	},
 	component: lazyRouteComponent($$splitComponentImporter$4, "component")
 });
 var $$splitComponentImporter$3 = () => import("./auth-DYMDFhiv.mjs");
@@ -187,7 +211,7 @@ var Route$2 = createFileRoute("/_authenticated")({
 	},
 	component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-var $$splitComponentImporter$1 = () => import("./routes-CcXz7g8o.mjs");
+var $$splitComponentImporter$1 = () => import("./routes-C9TPN8oD.mjs");
 var Route$1 = createFileRoute("/")({
 	head: () => ({ meta: [
 		{ title: "Muhammad Salman | Portfolio" },
@@ -204,28 +228,38 @@ var Route$1 = createFileRoute("/")({
 			content: "Selected projects, skills, and ways to collaborate."
 		}
 	] }),
+	loader: async ({ context: { queryClient } }) => {
+		await Promise.all([
+			queryClient.ensureQueryData({
+				queryKey: ["profile"],
+				queryFn: fetchProfile
+			}),
+			queryClient.ensureQueryData({
+				queryKey: ["academics"],
+				queryFn: fetchAcademics
+			}),
+			queryClient.ensureQueryData({
+				queryKey: ["work"],
+				queryFn: fetchWorkExperience
+			}),
+			queryClient.ensureQueryData({
+				queryKey: ["skills"],
+				queryFn: fetchSkills
+			}),
+			queryClient.ensureQueryData({
+				queryKey: ["projects"],
+				queryFn: fetchProjects
+			})
+		]);
+	},
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./admin-48Z58hHh.mjs");
+var $$splitComponentImporter = () => import("./admin-CrgL0zkE.mjs");
 var Route = createFileRoute("/_authenticated/admin")({
 	ssr: false,
 	component: lazyRouteComponent($$splitComponentImporter, "component"),
 	head: () => ({ meta: [{ title: "Admin Dashboard | Muhammad Salman" }] })
 });
-objectType({
-	full_name: stringType().trim().max(120).optional(),
-	title: stringType().trim().max(120).optional(),
-	bio: stringType().trim().max(2e3).optional(),
-	roles: stringType().max(500).optional(),
-	email: stringType().email().max(255).or(literalType("")).optional(),
-	phone: stringType().max(40).optional(),
-	whatsapp: stringType().max(120).optional(),
-	github_url: stringType().url().max(500).or(literalType("")).optional(),
-	linkedin_url: stringType().url().max(500).or(literalType("")).optional(),
-	avatar_url: stringType().url().max(500).or(literalType("")).optional(),
-	languages: anyType().optional()
-});
-/** Ensures a URL has an http/https scheme so it routes externally. */
 var CvRoute = Route$4.update({
 	id: "/cv",
 	path: "/cv",

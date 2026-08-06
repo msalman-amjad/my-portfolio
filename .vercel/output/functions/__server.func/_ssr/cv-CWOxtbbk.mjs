@@ -1,10 +1,10 @@
 import { a as fetchSkills, i as fetchProjects, o as fetchWorkExperience, r as fetchProfile, t as fetchAcademics } from "./portfolio-5DpBF_pN.mjs";
-import { h as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { s as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
-import { t as useQuery } from "../_libs/tanstack__react-query.mjs";
-import { R as ArrowLeft, b as LoaderCircle, d as Printer } from "../_libs/lucide-react.mjs";
+import { h as Link } from "../_libs/@tanstack/react-router+[...].mjs";
+import { t as useSuspenseQuery } from "../_libs/tanstack__react-query.mjs";
+import { R as ArrowLeft, d as Printer } from "../_libs/lucide-react.mjs";
 import { u as format } from "../_libs/date-fns.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/cv-CLpY88Ai.js
+//#region node_modules/.nitro/vite/services/ssr/assets/cv-CWOxtbbk.js
 var import_jsx_runtime = require_jsx_runtime();
 var parseSkillName = (name) => {
 	const trimmed = name.trim();
@@ -15,42 +15,33 @@ var parseSkillName = (name) => {
 	return name;
 };
 function CVPage() {
-	const profile = useQuery({
+	const { data: profile } = useSuspenseQuery({
 		queryKey: ["profile"],
 		queryFn: fetchProfile
 	});
-	const academics = useQuery({
+	const { data: academics } = useSuspenseQuery({
 		queryKey: ["academics"],
 		queryFn: fetchAcademics
 	});
-	const work = useQuery({
+	const { data: work } = useSuspenseQuery({
 		queryKey: ["work"],
 		queryFn: fetchWorkExperience
 	});
-	const skills = useQuery({
+	const { data: skills } = useSuspenseQuery({
 		queryKey: ["skills"],
 		queryFn: fetchSkills
 	});
-	const projects = useQuery({
+	const { data: projects } = useSuspenseQuery({
 		queryKey: ["projects"],
 		queryFn: fetchProjects
 	});
-	const loading = profile.isLoading || academics.isLoading || work.isLoading || skills.isLoading || projects.isLoading;
-	const featuredWork = (work.data ?? []).filter((w) => w.is_featured_cv === true);
-	const featuredProjects = (projects.data ?? []).filter((p) => p.is_featured_cv === true).sort((a, b) => {
+	const featuredWork = (work ?? []).filter((w) => w.is_featured_cv === true);
+	const featuredProjects = (projects ?? []).filter((p) => p.is_featured_cv === true).sort((a, b) => {
 		if (!a.project_date) return 1;
 		if (!b.project_date) return -1;
 		return new Date(b.project_date).getTime() - new Date(a.project_date).getTime();
 	});
-	if (loading) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "flex min-h-screen items-center justify-center bg-background",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-8 w-8 animate-spin text-muted-foreground" })
-	});
-	const p = profile.data;
-	if (!p) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "p-8 text-center",
-		children: "No profile data available."
-	});
+	const p = profile;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "min-h-screen bg-neutral-100 dark:bg-neutral-900 py-8 font-sans print:bg-white print:py-0",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
