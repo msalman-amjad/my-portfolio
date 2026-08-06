@@ -195,8 +195,8 @@ function adjustToSystemTZ(date, constructorArgs) {
     offsetWithSeconds > 0 ? Math.floor(offsetWithSeconds) : Math.ceil(offsetWithSeconds);
   const prevHour = /* @__PURE__ */ new Date(+date);
   prevHour.setUTCHours(prevHour.getUTCHours() - 1);
-  const systemOffset = -/* @__PURE__ */ new Date(+date).getTimezoneOffset();
-  const prevHourSystemOffset = -/* @__PURE__ */ new Date(+prevHour).getTimezoneOffset();
+  const systemOffset = -(/* @__PURE__ */ new Date(+date).getTimezoneOffset());
+  const prevHourSystemOffset = -(/* @__PURE__ */ new Date(+prevHour).getTimezoneOffset());
   const systemDSTChange = systemOffset - prevHourSystemOffset;
   let systemOffsetForDiff = systemOffset;
   if (systemDSTChange && systemOffset !== offset) {
@@ -234,7 +234,7 @@ function adjustToSystemTZ(date, constructorArgs) {
     postOffsetWithSeconds > 0
       ? Math.floor(postOffsetWithSeconds)
       : Math.ceil(postOffsetWithSeconds);
-  const postOffsetDiff = -/* @__PURE__ */ new Date(+date).getTimezoneOffset() - postOffset;
+  const postOffsetDiff = -(/* @__PURE__ */ new Date(+date).getTimezoneOffset()) - postOffset;
   const offsetChanged = postOffset !== offset;
   const postDiff = postOffsetDiff - offsetDiff;
   const targetDSTShift = postOffset - offset;
