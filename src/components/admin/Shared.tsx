@@ -4,8 +4,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { Loader2, Plus, Trash2, Save, ExternalLink, Image, Star, GripVertical, CalendarIcon, Upload } from 'lucide-react';
 import { z } from 'zod';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -49,7 +47,7 @@ export function Field({
     </label>
   );
 }
-function Input({
+export function Input({
   value,
   onChange,
   placeholder,
@@ -135,7 +133,7 @@ export function MonthYearPicker({
   );
 }
 
-function Textarea({
+export function Textarea({
   value,
   onChange,
   placeholder,

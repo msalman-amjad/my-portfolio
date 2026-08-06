@@ -6,8 +6,6 @@ import { Loader2, Plus, Trash2, Save, ExternalLink, Image, Star, GripVertical, C
 import { z } from 'zod';
 import { fetchProfile, fetchAcademics, fetchWorkExperience, fetchSkills, fetchCategories, fetchProjects } from '@/lib/portfolio';
 import type { Profile, Academic, WorkExperience, Skill, Category, Project } from '@/lib/portfolio';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
