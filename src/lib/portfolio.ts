@@ -83,9 +83,7 @@ export async function fetchProfile(): Promise<Profile> {
       .single();
     if (error) throw error;
     return data as unknown as Profile;
-  } catch {
-    throw new Error("Failed to load profile. Please check your connection.");
-  }
+  } catch (err: any) { throw err; }
 }
 
 export async function fetchAcademics(): Promise<Academic[]> {
@@ -95,9 +93,7 @@ export async function fetchAcademics(): Promise<Academic[]> {
       .select("*");
     if (error) throw error;
     return (data as unknown as Academic[]) ?? [];
-  } catch {
-    throw new Error("Failed to load education data. Please check your connection.");
-  }
+  } catch (err: any) { throw err; }
 }
 
 export async function fetchSkills(): Promise<Skill[]> {
@@ -107,9 +103,7 @@ export async function fetchSkills(): Promise<Skill[]> {
       .select("*");
     if (error) throw error;
     return (data as unknown as Skill[]) ?? [];
-  } catch {
-    throw new Error("Failed to load skills. Please check your connection.");
-  }
+  } catch (err: any) { throw err; }
 }
 
 export async function fetchProjects(): Promise<Project[]> {
@@ -119,9 +113,7 @@ export async function fetchProjects(): Promise<Project[]> {
       .select("*, category:categories(name)");
     if (error) throw error;
     return (data as unknown as Project[]) ?? [];
-  } catch {
-    throw new Error("Failed to load projects. Please check your connection.");
-  }
+  } catch (err: any) { throw err; }
 }
 
 export async function fetchCategories(): Promise<Category[]> {
@@ -132,9 +124,7 @@ export async function fetchCategories(): Promise<Category[]> {
       .order("name");
     if (error) throw error;
     return (data as unknown as Category[]) ?? [];
-  } catch {
-    throw new Error("Failed to load categories. Please check your connection.");
-  }
+  } catch (err: any) { throw err; }
 }
 
 export async function fetchWorkExperience(): Promise<WorkExperience[]> {
@@ -144,7 +134,5 @@ export async function fetchWorkExperience(): Promise<WorkExperience[]> {
       .select("*");
     if (error) throw error;
     return (data as unknown as WorkExperience[]) ?? [];
-  } catch {
-    throw new Error("Failed to load work experience. Please check your connection.");
-  }
+  } catch (err: any) { throw err; }
 }
