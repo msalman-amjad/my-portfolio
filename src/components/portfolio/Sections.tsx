@@ -113,7 +113,6 @@ export function WorkExperienceSection({ items }: { items: WorkExperience[] }) {
                   {it.description && (
                     <p className="mt-3 text-sm text-muted-foreground whitespace-pre-line text-left">
                       {it.description}
-                      {/* TODO (SEO): Expand on the system architecture, specific technologies used, and the engineering problems solved in this role to improve content quality. */}
                     </p>
                   )}
                 </div>
@@ -481,7 +480,6 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
           <p className="whitespace-pre-line leading-relaxed text-sm">
             {project.description}
-            {/* TODO (SEO): Expand on the system architecture, specific technologies used, and the engineering problems solved for this project to improve content quality. */}
           </p>
 
           {/* ── LinkedIn Walkthrough Video Link ──────────────────────────── */}
