@@ -53,13 +53,34 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 }
 
 export default {
-  async fetch(request: Request, env: unknown, ctx: unknown) {
+  async fetch(request: Request, env: unknown, ctx: unknown): Promise<Response> {
     try {
       const handler = await getServerEntry();
+
+      let interceptedError: any;
+      const originalConsoleError = console.error;
+      console.error = function (...args: any[]) {
+        if (!interceptedError) interceptedError = args[0];
+        originalConsoleError.apply(console, args);
+      };
+
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+
+      console.error = originalConsoleError;
+
+      if (response.status >= 500 && interceptedError) {
+        return new Response(
+          renderErrorPage(`INTERCEPTED: ${interceptedError?.message || interceptedError}`),
+          {
+            status: 500,
+            headers: { "content-type": "text/html; charset=utf-8" },
+          },
+        );
+      }
+
+      return normalizeCatastrophicSsrResponse(response);
     } catch (error: any) {
-      console.error(error);
+      console.error("Catastrophic SSR error:", error);
       return new Response(renderErrorPage(String(error?.message || error)), {
         status: 500,
         headers: { "content-type": "text/html; charset=utf-8" },
