@@ -76,9 +76,7 @@ function AuthPage() {
             <Lock className="h-6 w-6" />
           </div>
           <h1 className="mt-3 text-2xl font-bold">Admin Access</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Sign in to manage your portfolio.
-          </p>
+          <p className="mt-1 text-sm text-muted-foreground">Sign in to manage your portfolio.</p>
         </div>
 
         <form onSubmit={submit} className="space-y-3">

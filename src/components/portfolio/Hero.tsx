@@ -67,7 +67,6 @@ export function Hero({ profile }: { profile: Profile }) {
       <div className="mx-auto max-w-6xl px-4">
         {/* Mobile: flex-col wrapper; Desktop: grid */}
         <div className="flex flex-col gap-6 md:grid md:grid-cols-[1.4fr_1fr] md:items-center md:gap-12 animate-fade-in">
-
           {/* ── Mobile top row: heading LEFT + image RIGHT ── */}
           {/* On desktop this wrapper is removed from the flow by grid */}
           <div className="flex flex-col gap-4">
@@ -84,7 +83,9 @@ export function Hero({ profile }: { profile: Profile }) {
                   </h2>
                 )}
                 <p className="text-base text-muted-foreground md:text-2xl">
-                  <span className="text-foreground font-medium typing-caret">{typed || "\u00A0"}</span>
+                  <span className="text-foreground font-medium typing-caret">
+                    {typed || "\u00A0"}
+                  </span>
                 </p>
               </div>
 
@@ -163,9 +164,7 @@ export function Hero({ profile }: { profile: Profile }) {
               )}
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

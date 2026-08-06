@@ -234,7 +234,10 @@
     print-color-adjust: exact !important;
   }
 
-  body, html, .cv-container, .main-document-sheet {
+  body,
+  html,
+  .cv-container,
+  .main-document-sheet {
     background-color: white !important;
     color: black !important;
   }

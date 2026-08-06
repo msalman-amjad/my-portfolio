@@ -83,27 +83,29 @@ export async function fetchProfile(): Promise<Profile> {
       .single();
     if (error) throw error;
     return data as unknown as Profile;
-  } catch (err: any) { throw err; }
+  } catch (err: any) {
+    throw err;
+  }
 }
 
 export async function fetchAcademics(): Promise<Academic[]> {
   try {
-    const { data, error } = await supabase
-      .from("academics" as never)
-      .select("*");
+    const { data, error } = await supabase.from("academics" as never).select("*");
     if (error) throw error;
     return (data as unknown as Academic[]) ?? [];
-  } catch (err: any) { throw err; }
+  } catch (err: any) {
+    throw err;
+  }
 }
 
 export async function fetchSkills(): Promise<Skill[]> {
   try {
-    const { data, error } = await supabase
-      .from("skills" as never)
-      .select("*");
+    const { data, error } = await supabase.from("skills" as never).select("*");
     if (error) throw error;
     return (data as unknown as Skill[]) ?? [];
-  } catch (err: any) { throw err; }
+  } catch (err: any) {
+    throw err;
+  }
 }
 
 export async function fetchProjects(): Promise<Project[]> {
@@ -113,7 +115,9 @@ export async function fetchProjects(): Promise<Project[]> {
       .select("*, category:categories(name)");
     if (error) throw error;
     return (data as unknown as Project[]) ?? [];
-  } catch (err: any) { throw err; }
+  } catch (err: any) {
+    throw err;
+  }
 }
 
 export async function fetchCategories(): Promise<Category[]> {
@@ -124,15 +128,17 @@ export async function fetchCategories(): Promise<Category[]> {
       .order("name");
     if (error) throw error;
     return (data as unknown as Category[]) ?? [];
-  } catch (err: any) { throw err; }
+  } catch (err: any) {
+    throw err;
+  }
 }
 
 export async function fetchWorkExperience(): Promise<WorkExperience[]> {
   try {
-    const { data, error } = await supabase
-      .from("work_experience" as never)
-      .select("*");
+    const { data, error } = await supabase.from("work_experience" as never).select("*");
     if (error) throw error;
     return (data as unknown as WorkExperience[]) ?? [];
-  } catch (err: any) { throw err; }
+  } catch (err: any) {
+    throw err;
+  }
 }

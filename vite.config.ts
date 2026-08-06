@@ -9,7 +9,7 @@ import { nitro } from "nitro/vite";
 
 export default defineConfig({
   vite: {
-    plugins: [nitro({ preset: 'vercel' })],
+    plugins: [nitro({ preset: "vercel" })],
   },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

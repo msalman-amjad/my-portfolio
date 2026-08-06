@@ -5,16 +5,17 @@ import type { Database } from "./types";
 function createSupabaseClient() {
   let SUPABASE_URL =
     import.meta.env.VITE_SUPABASE_URL ||
-    (typeof process !== 'undefined' ? process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL : undefined);
-  if (SUPABASE_URL) SUPABASE_URL = SUPABASE_URL.replace(/^"|"$/g, '').replace(/^'|'$/g, '');
-  
+    (typeof process !== "undefined"
+      ? process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL
+      : undefined);
+  if (SUPABASE_URL) SUPABASE_URL = SUPABASE_URL.replace(/^"|"$/g, "").replace(/^'|'$/g, "");
+
   let SUPABASE_KEY =
     import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
-    (typeof process !== 'undefined'
+    (typeof process !== "undefined"
       ? process.env?.VITE_SUPABASE_PUBLISHABLE_KEY || process.env?.SUPABASE_PUBLISHABLE_KEY
       : undefined);
-  if (SUPABASE_KEY) SUPABASE_KEY = SUPABASE_KEY.replace(/^"|"$/g, '').replace(/^'|'$/g, '');
-
+  if (SUPABASE_KEY) SUPABASE_KEY = SUPABASE_KEY.replace(/^"|"$/g, "").replace(/^'|'$/g, "");
 
   try {
     const client = createClient<Database>(SUPABASE_URL, SUPABASE_KEY, {

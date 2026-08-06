@@ -1,22 +1,50 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
-import { Loader2, Plus, Trash2, Save, ExternalLink, Image, Star, GripVertical, CalendarIcon, Upload } from 'lucide-react';
-import { z } from 'zod';
-import { fetchProfile, fetchAcademics, fetchWorkExperience, fetchSkills, fetchCategories, fetchProjects } from '@/lib/portfolio';
-import type { Profile, Academic, WorkExperience, Skill, Category, Project } from '@/lib/portfolio';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Calendar } from '@/components/ui/calendar';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { format, parse } from 'date-fns';
-import { DndContext, closestCenter, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
-import { SortableContext, useSortable, arrayMove, rectSortingStrategy } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import { Header, Field, SaveBar, RowActions, AddBtn, Empty, MonthYearPicker, Input, Textarea } from './Shared';
-import { ImageUpload } from './ImageUpload';
+import React, { useState, useEffect, useRef } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import {
+  Loader2,
+  Plus,
+  Trash2,
+  Save,
+  ExternalLink,
+  Image,
+  Star,
+  GripVertical,
+  CalendarIcon,
+  Upload,
+} from "lucide-react";
+import { z } from "zod";
+import {
+  fetchProfile,
+  fetchAcademics,
+  fetchWorkExperience,
+  fetchSkills,
+  fetchCategories,
+  fetchProjects,
+} from "@/lib/portfolio";
+import type { Profile, Academic, WorkExperience, Skill, Category, Project } from "@/lib/portfolio";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { format, parse } from "date-fns";
+import { DndContext, closestCenter, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
+import { SortableContext, useSortable, arrayMove, rectSortingStrategy } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import {
+  Header,
+  Field,
+  SaveBar,
+  RowActions,
+  AddBtn,
+  Empty,
+  MonthYearPicker,
+  Input,
+  Textarea,
+} from "./Shared";
+import { ImageUpload } from "./ImageUpload";
 
 export function AcademicsManager() {
   const qc = useQueryClient();

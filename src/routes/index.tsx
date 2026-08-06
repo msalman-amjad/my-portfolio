@@ -11,7 +11,13 @@ import {
   WorkExperienceSection,
 } from "@/components/portfolio/Sections";
 import { Footer } from "@/components/portfolio/Footer";
-import { fetchAcademics, fetchProfile, fetchProjects, fetchSkills, fetchWorkExperience } from "@/lib/portfolio";
+import {
+  fetchAcademics,
+  fetchProfile,
+  fetchProjects,
+  fetchSkills,
+  fetchWorkExperience,
+} from "@/lib/portfolio";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/")({
@@ -43,7 +49,10 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { data: profile } = useSuspenseQuery({ queryKey: ["profile"], queryFn: fetchProfile });
-  const { data: academics } = useSuspenseQuery({ queryKey: ["academics"], queryFn: fetchAcademics });
+  const { data: academics } = useSuspenseQuery({
+    queryKey: ["academics"],
+    queryFn: fetchAcademics,
+  });
   const { data: work } = useSuspenseQuery({ queryKey: ["work"], queryFn: fetchWorkExperience });
   const { data: skills } = useSuspenseQuery({ queryKey: ["skills"], queryFn: fetchSkills });
   const { data: projects } = useSuspenseQuery({ queryKey: ["projects"], queryFn: fetchProjects });

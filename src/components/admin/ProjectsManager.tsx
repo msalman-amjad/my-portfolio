@@ -1,22 +1,50 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
-import { Loader2, Plus, Trash2, Save, ExternalLink, Image, Star, GripVertical, CalendarIcon, Upload } from 'lucide-react';
-import { z } from 'zod';
-import { fetchProfile, fetchAcademics, fetchWorkExperience, fetchSkills, fetchCategories, fetchProjects } from '@/lib/portfolio';
-import type { Profile, Academic, WorkExperience, Skill, Category, Project } from '@/lib/portfolio';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Calendar } from '@/components/ui/calendar';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { format, parse } from 'date-fns';
-import { DndContext, closestCenter, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
-import { SortableContext, useSortable, arrayMove, rectSortingStrategy } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import { Header, Field, SaveBar, RowActions, AddBtn, Empty, MonthYearPicker, Input, Textarea } from './Shared';
-import { ImageUpload } from './ImageUpload';
+import React, { useState, useEffect, useRef } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import {
+  Loader2,
+  Plus,
+  Trash2,
+  Save,
+  ExternalLink,
+  Image,
+  Star,
+  GripVertical,
+  CalendarIcon,
+  Upload,
+} from "lucide-react";
+import { z } from "zod";
+import {
+  fetchProfile,
+  fetchAcademics,
+  fetchWorkExperience,
+  fetchSkills,
+  fetchCategories,
+  fetchProjects,
+} from "@/lib/portfolio";
+import type { Profile, Academic, WorkExperience, Skill, Category, Project } from "@/lib/portfolio";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { format, parse } from "date-fns";
+import { DndContext, closestCenter, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
+import { SortableContext, useSortable, arrayMove, rectSortingStrategy } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import {
+  Header,
+  Field,
+  SaveBar,
+  RowActions,
+  AddBtn,
+  Empty,
+  MonthYearPicker,
+  Input,
+  Textarea,
+} from "./Shared";
+import { ImageUpload } from "./ImageUpload";
 
 const getTechArray = (tech: any): string[] => {
   if (!tech) return [];
@@ -31,7 +59,10 @@ const getTechArray = (tech: any): string[] => {
         // fall through to comma-split
       }
     }
-    return trimmed.split(",").map((s) => s.trim()).filter(Boolean);
+    return trimmed
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
   }
   return [];
 };
@@ -211,11 +242,11 @@ function ProjectEditor({ project, onClose }: { project: Project; onClose: () => 
   });
   const [saving, setSaving] = useState(false);
   const mounted = useRef(true);
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 5 } })
-  );
-  const { data: categories = [] } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
-
+  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
+  const { data: categories = [] } = useQuery({
+    queryKey: ["categories"],
+    queryFn: fetchCategories,
+  });
 
   useEffect(() => {
     mounted.current = true;
@@ -316,11 +347,19 @@ function ProjectEditor({ project, onClose }: { project: Project; onClose: () => 
         {/* ② Scrollable Body — all form fields including Title */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
           <Field label="Title *">
-            <Input value={f.title} onChange={(v) => setF({ ...f, title: v })} placeholder="Project title" />
+            <Input
+              value={f.title}
+              onChange={(v) => setF({ ...f, title: v })}
+              placeholder="Project title"
+            />
           </Field>
 
           <Field label="Project Date (optional)">
-            <Input type="date" value={f.project_date ?? ""} onChange={(v) => setF({ ...f, project_date: v })} />
+            <Input
+              type="date"
+              value={f.project_date ?? ""}
+              onChange={(v) => setF({ ...f, project_date: v })}
+            />
           </Field>
 
           <Field label="Category (optional)">
@@ -381,10 +420,14 @@ function ProjectEditor({ project, onClose }: { project: Project; onClose: () => 
                 aria-pressed={f.is_featured_cv}
                 id={`feat-cv-proj-${project.id}`}
               >
-                <Star className={`h-3.5 w-3.5 ${f.is_featured_cv ? "fill-amber-400 text-amber-400" : ""}`} />
+                <Star
+                  className={`h-3.5 w-3.5 ${f.is_featured_cv ? "fill-amber-400 text-amber-400" : ""}`}
+                />
                 Feature in CV
               </button>
-              <span className="text-[11px] text-muted-foreground">Mark this project to appear on your generated CV</span>
+              <span className="text-[11px] text-muted-foreground">
+                Mark this project to appear on your generated CV
+              </span>
             </div>
             <Field label="Short CV Description (optional)" full>
               <Textarea
@@ -433,7 +476,10 @@ function ProjectEditor({ project, onClose }: { project: Project; onClose: () => 
                     setF((prev) => {
                       const oldIndex = prev.projectImages.indexOf(active.id as string);
                       const newIndex = prev.projectImages.indexOf(over.id as string);
-                      return { ...prev, projectImages: arrayMove(prev.projectImages, oldIndex, newIndex) };
+                      return {
+                        ...prev,
+                        projectImages: arrayMove(prev.projectImages, oldIndex, newIndex),
+                      };
                     });
                   }
                 }}

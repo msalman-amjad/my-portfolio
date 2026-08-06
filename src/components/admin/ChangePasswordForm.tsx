@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
-import { Loader2, KeyRound } from 'lucide-react';
-import { Header, Field } from './Shared';
+import React, { useState, useEffect, useRef } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import { Loader2, KeyRound } from "lucide-react";
+import { Header, Field } from "./Shared";
 
 export function ChangePasswordForm() {
   const [newPassword, setNewPassword] = useState("");

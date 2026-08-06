@@ -79,10 +79,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Muhammad Salman | Software Engineer" },
-      { name: "description", content: "Portfolio of Muhammad Salman, a Full-Stack Software Engineer specializing in MERN stack, Next.js, and modern web applications." },
+      {
+        name: "description",
+        content:
+          "Portfolio of Muhammad Salman, a Full-Stack Software Engineer specializing in MERN stack, Next.js, and modern web applications.",
+      },
       { name: "author", content: "Muhammad Salman" },
       { property: "og:title", content: "Muhammad Salman | Software Engineer Portfolio" },
-      { property: "og:description", content: "Explore the projects, skills, and professional experience of Muhammad Salman, Full-Stack Developer." },
+      {
+        property: "og:description",
+        content:
+          "Explore the projects, skills, and professional experience of Muhammad Salman, Full-Stack Developer.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://your-production-url-here.com" },
       { property: "og:image", content: "/og-image.png" },

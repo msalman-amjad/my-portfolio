@@ -33,7 +33,9 @@ export function Header() {
       setIsAuthed(!!data.session);
     });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       setIsAuthed(!!session);
     });
 
