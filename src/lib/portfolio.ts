@@ -84,6 +84,7 @@ export async function fetchProfile(): Promise<Profile> {
     if (error) throw error;
     return data as unknown as Profile;
   } catch (err: any) {
+    (globalThis as any).__lastSupabaseError = err;
     throw err;
   }
 }
@@ -94,6 +95,7 @@ export async function fetchAcademics(): Promise<Academic[]> {
     if (error) throw error;
     return (data as unknown as Academic[]) ?? [];
   } catch (err: any) {
+    (globalThis as any).__lastSupabaseError = err;
     throw err;
   }
 }

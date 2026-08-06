@@ -54,7 +54,7 @@ function renderErrorPage(errorStr = "") {
 var serverEntryPromise;
 async function getServerEntry() {
   if (!serverEntryPromise)
-    serverEntryPromise = import("./server-B276TiKh.mjs").then((m) => m.default ?? m);
+    serverEntryPromise = import("./server-D4vTUYA1.mjs").then((m) => m.default ?? m);
   return serverEntryPromise;
 }
 async function normalizeCatastrophicSsrResponse(response) {
@@ -63,16 +63,12 @@ async function normalizeCatastrophicSsrResponse(response) {
   const body = await response.clone().text();
   if (!body.includes('"unhandled":true') || !body.includes('"message":"HTTPError"'))
     return response;
-  console.error(
-    consumeLastCapturedError() ?? /* @__PURE__ */ new Error(`h3 swallowed SSR error: ${body}`),
-  );
-  return new Response(
-    renderErrorPage(String(consumeLastCapturedError() ?? `h3 swallowed SSR error: ${body}`)),
-    {
-      status: 500,
-      headers: { "content-type": "text/html; charset=utf-8" },
-    },
-  );
+  const capturedError = consumeLastCapturedError();
+  console.error(capturedError ?? /* @__PURE__ */ new Error(`h3 swallowed SSR error: ${body}`));
+  return new Response(renderErrorPage(String(capturedError ?? `h3 swallowed SSR error: ${body}`)), {
+    status: 500,
+    headers: { "content-type": "text/html; charset=utf-8" },
+  });
 }
 var server_default = {
   async fetch(request, env, ctx) {

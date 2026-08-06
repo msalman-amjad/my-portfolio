@@ -1,7 +1,7 @@
 import { t as supabase } from "./client-B6nwnfqj.mjs";
 import { n as createStart, t as createMiddleware } from "./createStart-Dt05N14y.mjs";
 import { t as renderErrorPage } from "./ssr.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/start-BB5fU4Cu.js
+//#region node_modules/.nitro/vite/services/ssr/assets/start-BYB9OBJP.js
 var attachSupabaseAuth = createMiddleware({ type: "function" }).client(async ({ next }) => {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
@@ -13,7 +13,7 @@ var errorMiddleware = createMiddleware().server(async ({ next }) => {
   } catch (error) {
     if (error != null && typeof error === "object" && "statusCode" in error) throw error;
     console.error(error);
-    return new Response(renderErrorPage(), {
+    return new Response(renderErrorPage(String(error?.message || error)), {
       status: 500,
       headers: { "content-type": "text/html; charset=utf-8" },
     });

@@ -1372,7 +1372,7 @@
     border-color: var(--color-border);
   }
   .border-\[\#0A66C2\]\/40 {
-    border-color: oklab(51.5585% -0.0429868 -0.157439/0.4);
+    border-color: oklab(51.5585% -0.0429868 -0.157439/.4);
   }
   .border-amber-400\/50 {
     border-color: #fcbb0080;
@@ -1468,7 +1468,7 @@
     background-color: #0a66c2;
   }
   .bg-\[\#0A66C2\]\/10 {
-    background-color: oklab(51.5585% -0.0429868 -0.157439/0.1);
+    background-color: oklab(51.5585% -0.0429868 -0.157439/.1);
   }
   .bg-\[oklch\(0\.7_0\.18_150\)\] {
     background-color: oklch(70% 0.18 150);
@@ -2829,7 +2829,7 @@
       scale: 1.04;
     }
     .hover\:border-\[\#0A66C2\]\/70:hover {
-      border-color: oklab(51.5585% -0.0429868 -0.157439/0.7);
+      border-color: oklab(51.5585% -0.0429868 -0.157439/.7);
     }
     .hover\:border-amber-400\/50:hover {
       border-color: #fcbb0080;
@@ -2840,7 +2840,7 @@
       }
     }
     .hover\:bg-\[\#0A66C2\]\/20:hover {
-      background-color: oklab(51.5585% -0.0429868 -0.157439/0.2);
+      background-color: oklab(51.5585% -0.0429868 -0.157439/.2);
     }
     .hover\:bg-accent:hover {
       background-color: var(--accent);
