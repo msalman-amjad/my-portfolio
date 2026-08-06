@@ -1,9 +1,8 @@
 /**
  * patch-tslib.mjs
  *
- * Post-build script: patches any .mjs file under .vercel/output that still
- * has `import { ... } from "tslib"` by replacing it with the actual helper
- * functions inlined from tslib/modules/index.js (CJS format).
+ * Post-build script: patches any .mjs file under .vercel/output that has
+ * `import { ... } from "tslib"` by inlining tslib.js (UMD/CJS source) directly.
  *
  * Run after `npm run build`.
  */
@@ -13,24 +12,13 @@ import { join, resolve } from "path";
 
 const _require = createRequire(import.meta.url);
 
-// Get the CJS tslib source and extract all exports
-const tslibSrc = readFileSync(
-  _require.resolve("tslib/modules/index.js"),
-  "utf8",
-);
+// Read tslib.js — the UMD/IIFE build that declares all helpers as `var __awaiter`, etc.
+// This is safe to embed verbatim inside an ESM module body because it only declares vars.
+const tslibSrc = readFileSync(_require.resolve("tslib/tslib.js"), "utf8");
 
-// Convert CJS exports to ESM named exports so they can inline-replace the import
-// tslib/modules/index.js exports everything as module.exports.X = ...
-// We'll wrap it to expose named exports
-const tslibInline = `
-// ── tslib inlined by patch-tslib.mjs ──
-var __tslibModule = {};
-(function(module) {
-${tslibSrc}
-})({ exports: __tslibModule });
-var { ${Object.keys(_require("tslib")).join(", ")} } = __tslibModule;
-// ── end tslib ──
-`;
+// Wrap in a block comment to clearly mark the inlined section
+const TSLIB_INLINE_HEADER = "// ── tslib@2 inlined by patch-tslib.mjs ──";
+const TSLIB_INLINE_FOOTER = "// ── end tslib ──";
 
 function walkDir(dir) {
   const entries = [];
@@ -47,29 +35,17 @@ let patched = 0;
 
 for (const file of walkDir(outputDir)) {
   const content = readFileSync(file, "utf8");
-  if (!content.includes('from "tslib"')) continue;
 
-  // Extract named imports: import { a, b, c } from "tslib";
-  const importMatch = content.match(/import\s*\{([^}]+)\}\s*from\s*["']tslib["'];?/);
-  if (!importMatch) continue;
+  // Match: import { __awaiter, ... } from "tslib";
+  const importRegex = /import\s*\{[^}]+\}\s*from\s*["']tslib["'];?/;
+  if (!importRegex.test(content)) continue;
 
-  const names = importMatch[1]
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
+  // Replace the import statement with the inline UMD source.
+  // Use a function replacer to prevent $ in tslibSrc from being interpreted as
+  // special replacement patterns (e.g. $& would insert the matched text).
+  const inlined = `${TSLIB_INLINE_HEADER}\n${tslibSrc}\n${TSLIB_INLINE_FOOTER}`;
+  const patched_content = content.replace(importRegex, () => inlined);
 
-  // Build inline replacement
-  const tsLibFiltered = `
-// ── tslib inlined by patch-tslib.mjs ──
-var __tslibModule = {};
-(function(module) {
-${tslibSrc}
-})({ exports: __tslibModule });
-var { ${names.join(", ")} } = __tslibModule;
-// ── end tslib ──
-`;
-
-  const patched_content = content.replace(importMatch[0], () => tsLibFiltered);
   writeFileSync(file, patched_content, "utf8");
   console.log(`✓ Patched: ${file}`);
   patched++;
