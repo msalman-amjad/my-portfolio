@@ -15,6 +15,13 @@ if (typeof globalThis.addEventListener === "function") {
   );
 }
 
+// Intercept console.error to catch errors logged by h3 internally
+const originalConsoleError = console.error;
+console.error = function (...args) {
+  (globalThis as any).__lastConsoleError = args[0] || args[1];
+  originalConsoleError.apply(console, args);
+};
+
 export function consumeLastCapturedError(): unknown {
   if (!lastCapturedError) return undefined;
   if (Date.now() - lastCapturedError.at > TTL_MS) {

@@ -30,11 +30,20 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
     return response;
   }
 
-  const capturedError = consumeLastCapturedError() ?? (globalThis as any).__lastSupabaseError;
+  const capturedError =
+    consumeLastCapturedError() ??
+    (globalThis as any).__lastSupabaseError ??
+    (globalThis as any).__lastConsoleError;
   console.error(capturedError ?? new Error(`h3 swallowed SSR error: ${body}`));
   return new Response(
     renderErrorPage(
-      String(capturedError?.message || capturedError || `h3 swallowed SSR error: ${body}`),
+      String(
+        (capturedError as any)?.message ||
+          (capturedError && typeof capturedError === "object"
+            ? JSON.stringify(capturedError)
+            : capturedError) ||
+          `h3 swallowed SSR error: ${body}`,
+      ),
     ),
     {
       status: 500,
