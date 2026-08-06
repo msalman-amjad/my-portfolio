@@ -355,10 +355,10 @@ function ProjectEditor({ project, onClose }: { project: Project; onClose: () => 
           </Field>
 
           <Field label="Project Date (optional)">
-            <Input
-              type="date"
+            <MonthYearPicker
               value={f.project_date ?? ""}
               onChange={(v) => setF({ ...f, project_date: v })}
+              placeholder="Select Date"
             />
           </Field>
 
