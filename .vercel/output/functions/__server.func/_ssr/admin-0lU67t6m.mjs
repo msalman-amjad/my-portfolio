@@ -74,7 +74,7 @@ import {
   r as rectSortingStrategy,
   t as SortableContext,
 } from "../_libs/dnd-kit__sortable.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/admin-BnI4hnK-.js
+//#region node_modules/.nitro/vite/services/ssr/assets/admin-0lU67t6m.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var Popover = Root2;
@@ -2014,14 +2014,14 @@ function ProjectEditor({ project, onClose }) {
             }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Field, {
               label: "Project Date (optional)",
-              children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-                type: "date",
+              children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MonthYearPicker, {
                 value: f.project_date ?? "",
                 onChange: (v) =>
                   setF({
                     ...f,
                     project_date: v,
                   }),
+                placeholder: "Select Date",
               }),
             }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Field, {

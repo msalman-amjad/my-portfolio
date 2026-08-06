@@ -24,7 +24,7 @@ import { s as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].m
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
 import { r as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
 import { t as Toaster } from "../_libs/sonner.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-CnLVa_Nr.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-DAjPxY9w.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var styles_default = "/assets/styles-DpWqWtNY.css";
@@ -306,7 +306,7 @@ var Route$1 = createFileRoute("/")({
   },
   component: lazyRouteComponent($$splitComponentImporter$1, "component"),
 });
-var $$splitComponentImporter = () => import("./admin-BnI4hnK-.mjs");
+var $$splitComponentImporter = () => import("./admin-0lU67t6m.mjs");
 var Route = createFileRoute("/_authenticated/admin")({
   ssr: false,
   component: lazyRouteComponent($$splitComponentImporter, "component"),

@@ -25,7 +25,7 @@ import {
   w as ee,
   x as E,
   y as D,
-} from "./format-CpCi0zqk.js";
+} from "./format-C27nf-aO.js";
 import {
   A as te,
   D as ne,
@@ -41,7 +41,7 @@ import {
   s as M,
   t as ce,
   w as N,
-} from "./index-3yBS4Or6.js";
+} from "./index-C26BB139.js";
 import { t as P } from "./createLucideIcon-BasiZeVS.js";
 import { t as F } from "./arrow-left-CKTOVQ0d.js";
 import {
@@ -14205,10 +14205,10 @@ function z_({ project: e, onClose: t }) {
               }),
               (0, q.jsx)(Nf, {
                 label: `Project Date (optional)`,
-                children: (0, q.jsx)(Q, {
-                  type: `date`,
+                children: (0, q.jsx)(Pf, {
                   value: r.project_date ?? ``,
                   onChange: (e) => i({ ...r, project_date: e }),
+                  placeholder: `Select Date`,
                 }),
               }),
               (0, q.jsx)(Nf, {

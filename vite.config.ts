@@ -9,7 +9,17 @@ import { nitro } from "nitro/vite";
 
 export default defineConfig({
   vite: {
-    plugins: [nitro({ preset: "vercel" })],
+    plugins: [
+      nitro({
+        preset: "vercel",
+        // tslib is imported by @supabase/functions-js but isn't available on
+        // Vercel's runtime. Mark it as a bundled (non-external) dependency so
+        // Nitro/Rollup includes it inline.
+        externals: {
+          inline: ["tslib"],
+        },
+      }),
+    ],
   },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

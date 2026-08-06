@@ -59,7 +59,7 @@ function renderErrorPage(errorStr = "") {
 var serverEntryPromise;
 async function getServerEntry() {
   if (!serverEntryPromise)
-    serverEntryPromise = import("./server-CLzowAvU.mjs").then((m) => m.default ?? m);
+    serverEntryPromise = import("./server-G8PAe_XK.mjs").then((m) => m.default ?? m);
   return serverEntryPromise;
 }
 async function normalizeCatastrophicSsrResponse(response) {

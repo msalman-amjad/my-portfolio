@@ -3,19 +3,19 @@ const __vite__mapDeps = (
   m = __vite__mapDeps,
   d = m.f ||
     (m.f = [
-      "assets/cv-DEAGd67v.js",
+      "assets/cv-ClcRvSq0.js",
       "assets/useRouter-CXJd0Kh0.js",
-      "assets/format-CpCi0zqk.js",
-      "assets/useSuspenseQuery-D6osmQ3O.js",
+      "assets/format-C27nf-aO.js",
+      "assets/useSuspenseQuery-B06tGC4m.js",
       "assets/createLucideIcon-BasiZeVS.js",
       "assets/arrow-left-CKTOVQ0d.js",
-      "assets/auth-BjNy0RAW.js",
+      "assets/auth-oIpT6iuq.js",
       "assets/loader-circle-tjYSHIag.js",
       "assets/lock-CWnrYKXt.js",
-      "assets/route-B0LWIffW.js",
-      "assets/routes-D_HQxLB-.js",
+      "assets/route-CZBpeJV5.js",
+      "assets/routes-BOmjfJfv.js",
       "assets/utils-Dy_UQ1gk.js",
-      "assets/admin-CkFDEcly.js",
+      "assets/admin-DkUCe3SC.js",
     ]),
 ) => i.map((i) => d[i]);
 import {
@@ -29702,13 +29702,13 @@ var _g = bc(`/cv`)({
       ]);
     },
     component: Sc(
-      () => Fp(() => import(`./cv-DEAGd67v.js`), __vite__mapDeps([0, 1, 2, 3, 4, 5])),
+      () => Fp(() => import(`./cv-ClcRvSq0.js`), __vite__mapDeps([0, 1, 2, 3, 4, 5])),
       `component`,
     ),
   }),
   vg = bc(`/auth`)({
     component: Sc(
-      () => Fp(() => import(`./auth-BjNy0RAW.js`), __vite__mapDeps([6, 1, 5, 4, 7, 8])),
+      () => Fp(() => import(`./auth-oIpT6iuq.js`), __vite__mapDeps([6, 1, 5, 4, 7, 8])),
       `component`,
     ),
   }),
@@ -29719,7 +29719,7 @@ var _g = bc(`/cv`)({
       return { user: e.user };
     },
     component: Sc(
-      () => Fp(() => import(`./route-B0LWIffW.js`), __vite__mapDeps([9, 1])),
+      () => Fp(() => import(`./route-CZBpeJV5.js`), __vite__mapDeps([9, 1])),
       `component`,
     ),
   }),
@@ -29748,13 +29748,13 @@ var _g = bc(`/cv`)({
       ]);
     },
     component: Sc(
-      () => Fp(() => import(`./routes-D_HQxLB-.js`), __vite__mapDeps([10, 1, 2, 3, 11, 4, 8])),
+      () => Fp(() => import(`./routes-BOmjfJfv.js`), __vite__mapDeps([10, 1, 2, 3, 11, 4, 8])),
       `component`,
     ),
   }),
   xg = bc(`/_authenticated/admin`)({
     component: Sc(
-      () => Fp(() => import(`./admin-CkFDEcly.js`), __vite__mapDeps([12, 1, 2, 11, 4, 5, 7])),
+      () => Fp(() => import(`./admin-DkUCe3SC.js`), __vite__mapDeps([12, 1, 2, 11, 4, 5, 7])),
       `component`,
     ),
     head: () => ({ meta: [{ title: `Admin Dashboard | Muhammad Salman` }] }),

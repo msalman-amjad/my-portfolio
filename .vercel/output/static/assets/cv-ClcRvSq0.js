@@ -1,7 +1,7 @@
 import { r as e } from "./useRouter-CXJd0Kh0.js";
-import { t } from "./format-CpCi0zqk.js";
-import { t as n } from "./useSuspenseQuery-D6osmQ3O.js";
-import { a as r, i, k as a, o, r as s, t as c } from "./index-3yBS4Or6.js";
+import { t } from "./format-C27nf-aO.js";
+import { t as n } from "./useSuspenseQuery-B06tGC4m.js";
+import { a as r, i, k as a, o, r as s, t as c } from "./index-C26BB139.js";
 import { t as l } from "./createLucideIcon-BasiZeVS.js";
 import { t as u } from "./arrow-left-CKTOVQ0d.js";
 var d = l(`printer`, [
