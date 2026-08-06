@@ -42,13 +42,13 @@ export function Hero({ profile }: { profile: Profile }) {
   const cleanRolesArray = useMemo(() => {
     return typeof profile?.roles === "string"
       ? profile.roles
-          .split(",")
-          .map((s) => s.replace(/[[\]"]/g, "").trim())
-          .filter(Boolean)
+        .split(",")
+        .map((s) => s.replace(/[[\]"]/g, "").trim())
+        .filter(Boolean)
       : Array.isArray(profile?.roles)
         ? profile.roles
-            .map((s) => (typeof s === "string" ? s.replace(/[[\]"]/g, "").trim() : s))
-            .filter(Boolean)
+          .map((s) => (typeof s === "string" ? s.replace(/[[\]"]/g, "").trim() : s))
+          .filter(Boolean)
         : [];
   }, [profile?.roles]);
 
@@ -129,7 +129,7 @@ export function Hero({ profile }: { profile: Profile }) {
                 }}
                 className="glass inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
               >
-                See projects <ArrowDown className="h-4 w-4" />
+                Explore projects <ArrowDown className="h-4 w-4" />
               </a>
               <div className="flex items-center gap-2 pl-2">
                 {profile.github_url && (
