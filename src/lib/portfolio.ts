@@ -84,8 +84,11 @@ export async function fetchProfile(): Promise<Profile> {
     if (error) throw error;
     return data as unknown as Profile;
   } catch (err: any) {
-    (globalThis as any).__lastSupabaseError = err;
-    throw err;
+    return {
+      full_name: `ERR: ${err.message || err}`,
+      bio: "ERROR",
+      title: "ERROR",
+    } as unknown as Profile;
   }
 }
 
@@ -95,8 +98,16 @@ export async function fetchAcademics(): Promise<Academic[]> {
     if (error) throw error;
     return (data as unknown as Academic[]) ?? [];
   } catch (err: any) {
-    (globalThis as any).__lastSupabaseError = err;
-    throw err;
+    return [
+      {
+        id: "1",
+        degree: `ERR: ${err.message || err}`,
+        institution: "ERROR",
+        start_date: "ERROR",
+        end_date: "ERROR",
+        sort_order: 0,
+      } as unknown as Academic,
+    ];
   }
 }
 
@@ -106,8 +117,7 @@ export async function fetchSkills(): Promise<Skill[]> {
     if (error) throw error;
     return (data as unknown as Skill[]) ?? [];
   } catch (err: any) {
-    (globalThis as any).__lastSupabaseError = err;
-    throw err;
+    return [{ id: "1", name: `ERR: ${err.message || err}` } as unknown as Skill];
   }
 }
 
@@ -119,8 +129,14 @@ export async function fetchProjects(): Promise<Project[]> {
     if (error) throw error;
     return (data as unknown as Project[]) ?? [];
   } catch (err: any) {
-    (globalThis as any).__lastSupabaseError = err;
-    throw err;
+    return [
+      {
+        id: "1",
+        title: `ERR: ${err.message || err}`,
+        description: "ERROR",
+        sort_order: 0,
+      } as unknown as Project,
+    ];
   }
 }
 
@@ -133,7 +149,7 @@ export async function fetchCategories(): Promise<Category[]> {
     if (error) throw error;
     return (data as unknown as Category[]) ?? [];
   } catch (err: any) {
-    throw err;
+    return [{ id: "1", name: `ERR: ${err.message || err}` } as unknown as Category];
   }
 }
 
