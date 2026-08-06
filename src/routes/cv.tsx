@@ -239,11 +239,6 @@ function CVPage() {
                         <h4 className="text-base font-bold text-neutral-800 break-words">
                           {proj?.title ?? ""}
                         </h4>
-                        {proj?.project_date && (
-                          <span className="text-sm font-semibold text-primary whitespace-nowrap ml-4">
-                            {format(new Date(proj.project_date), "MMM d, yyyy")}
-                          </span>
-                        )}
                       </div>
                       {(proj?.cv_description || proj?.description) && (
                         <p className="text-sm text-neutral-700 leading-relaxed whitespace-pre-line break-words">
