@@ -106,6 +106,7 @@ export async function fetchSkills(): Promise<Skill[]> {
     if (error) throw error;
     return (data as unknown as Skill[]) ?? [];
   } catch (err: any) {
+    (globalThis as any).__lastSupabaseError = err;
     throw err;
   }
 }
@@ -118,6 +119,7 @@ export async function fetchProjects(): Promise<Project[]> {
     if (error) throw error;
     return (data as unknown as Project[]) ?? [];
   } catch (err: any) {
+    (globalThis as any).__lastSupabaseError = err;
     throw err;
   }
 }
