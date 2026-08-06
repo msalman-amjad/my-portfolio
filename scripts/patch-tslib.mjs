@@ -69,7 +69,7 @@ var { ${names.join(", ")} } = __tslibModule;
 // ── end tslib ──
 `;
 
-  const patched_content = content.replace(importMatch[0], tsLibFiltered);
+  const patched_content = content.replace(importMatch[0], () => tsLibFiltered);
   writeFileSync(file, patched_content, "utf8");
   console.log(`✓ Patched: ${file}`);
   patched++;
