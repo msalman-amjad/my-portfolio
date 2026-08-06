@@ -123,13 +123,13 @@ function CVPage() {
           </header>
 
           {/* Academics (Education) */}
-          {academics.data && academics.data.length > 0 && (
+          {academics && academics.length > 0 && (
             <section className="mb-4 print:break-inside-avoid">
               <h3 className="text-lg font-bold text-neutral-900 uppercase tracking-wider mb-2 border-b border-neutral-200 pb-1">
                 Education
               </h3>
               <div className="space-y-3">
-                {academics.data.map((acad) => (
+                {academics.map((acad) => (
                   <div
                     key={acad?.id}
                     className="flex flex-row justify-between gap-4 print:break-inside-avoid"
@@ -200,13 +200,13 @@ function CVPage() {
           )}
 
           {/* Skills */}
-          {skills.data && skills.data.length > 0 && (
+          {skills && skills.length > 0 && (
             <section className="mb-4 print:break-inside-avoid">
               <h3 className="text-lg font-bold text-neutral-900 uppercase tracking-wider mb-2 border-b border-neutral-200 pb-1">
                 Technical Skills
               </h3>
               <div className="flex flex-wrap gap-2">
-                {skills.data.map((skill) => {
+                {skills.map((skill) => {
                   const displayName = skill?.name ? parseSkillName(skill.name) : "";
                   if (!displayName) return null;
                   return (
