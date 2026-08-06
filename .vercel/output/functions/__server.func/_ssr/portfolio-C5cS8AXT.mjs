@@ -1,5 +1,5 @@
-import { t as supabase } from "./client-22bgQ9UQ.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/portfolio-5DpBF_pN.js
+import { t as supabase } from "./client-DT5HszO0.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/portfolio-C5cS8AXT.js
 async function fetchProfile() {
 	try {
 		const { data, error } = await supabase.from("profile").select("*").limit(1).single();

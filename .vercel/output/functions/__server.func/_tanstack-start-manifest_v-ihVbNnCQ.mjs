@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-C2MXwsvh.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-ihVbNnCQ.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "C:/Users/786/Desktop/portfoliio/my-portfolio/src/routes/__root.tsx",
@@ -8,21 +8,21 @@ var tsrStartManifest = () => ({ routes: {
 			"/auth",
 			"/cv"
 		],
-		preloads: ["/assets/index-Cmf3AGfN.js", "/assets/useRouter-CXJd0Kh0.js"],
+		preloads: ["/assets/index-D8lXf51-.js", "/assets/useRouter-CXJd0Kh0.js"],
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-Cmf3AGfN.js"
+			src: "/assets/index-D8lXf51-.js"
 		} }]
 	},
 	"/": {
 		filePath: "C:/Users/786/Desktop/portfoliio/my-portfolio/src/routes/index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/routes-BI9j_mnE.js",
-			"/assets/format-CktATv8r.js",
-			"/assets/useSuspenseQuery-Dt1U1AiU.js",
-			"/assets/input-C1dX2EaQ.js",
+			"/assets/routes-DB7gS0r1.js",
+			"/assets/format-DOtUBpXF.js",
+			"/assets/useSuspenseQuery-CfDwo-SW.js",
+			"/assets/utils-Dy_UQ1gk.js",
 			"/assets/createLucideIcon-BasiZeVS.js",
 			"/assets/lock-CWnrYKXt.js"
 		]
@@ -30,13 +30,13 @@ var tsrStartManifest = () => ({ routes: {
 	"/_authenticated": {
 		filePath: "C:/Users/786/Desktop/portfoliio/my-portfolio/src/routes/_authenticated/route.tsx",
 		children: ["/_authenticated/admin"],
-		preloads: ["/assets/route-CxOFdOmx.js"]
+		preloads: ["/assets/route-CCQLU4MI.js"]
 	},
 	"/auth": {
 		filePath: "C:/Users/786/Desktop/portfoliio/my-portfolio/src/routes/auth.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/auth-XlViEWoI.js",
+			"/assets/auth-BPnCyebe.js",
 			"/assets/arrow-left-CKTOVQ0d.js",
 			"/assets/loader-circle-tjYSHIag.js",
 			"/assets/lock-CWnrYKXt.js"
@@ -46,9 +46,9 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Users/786/Desktop/portfoliio/my-portfolio/src/routes/cv.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/cv-DeTYJYDC.js",
-			"/assets/format-CktATv8r.js",
-			"/assets/useSuspenseQuery-Dt1U1AiU.js",
+			"/assets/cv-DZ0ERJyI.js",
+			"/assets/format-DOtUBpXF.js",
+			"/assets/useSuspenseQuery-CfDwo-SW.js",
 			"/assets/createLucideIcon-BasiZeVS.js",
 			"/assets/arrow-left-CKTOVQ0d.js"
 		]
@@ -57,9 +57,9 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/Users/786/Desktop/portfoliio/my-portfolio/src/routes/_authenticated/admin.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/admin-DSulDu__.js",
-			"/assets/format-CktATv8r.js",
-			"/assets/input-C1dX2EaQ.js",
+			"/assets/admin-Dt5y2pqe.js",
+			"/assets/format-DOtUBpXF.js",
+			"/assets/utils-Dy_UQ1gk.js",
 			"/assets/createLucideIcon-BasiZeVS.js",
 			"/assets/arrow-left-CKTOVQ0d.js",
 			"/assets/loader-circle-tjYSHIag.js"

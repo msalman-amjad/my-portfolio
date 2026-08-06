@@ -1,7 +1,7 @@
-import { t as supabase } from "./client-22bgQ9UQ.mjs";
+import { t as supabase } from "./client-DT5HszO0.mjs";
 import { n as createStart, t as createMiddleware } from "./createStart-Dt05N14y.mjs";
 import { t as renderErrorPage } from "./ssr.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/start-Cw3CbUFn.js
+//#region node_modules/.nitro/vite/services/ssr/assets/start-BxzqBzUX.js
 var attachSupabaseAuth = createMiddleware({ type: "function" }).client(async ({ next }) => {
 	const { data } = await supabase.auth.getSession();
 	const token = data.session?.access_token;

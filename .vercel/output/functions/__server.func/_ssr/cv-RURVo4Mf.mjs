@@ -1,10 +1,10 @@
-import { a as fetchSkills, i as fetchProjects, o as fetchWorkExperience, r as fetchProfile, t as fetchAcademics } from "./portfolio-5DpBF_pN.mjs";
-import { s as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
+import { a as fetchSkills, i as fetchProjects, o as fetchWorkExperience, r as fetchProfile, t as fetchAcademics } from "./portfolio-C5cS8AXT.mjs";
 import { h as Link } from "../_libs/@tanstack/react-router+[...].mjs";
+import { s as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
 import { t as useSuspenseQuery } from "../_libs/tanstack__react-query.mjs";
 import { R as ArrowLeft, d as Printer } from "../_libs/lucide-react.mjs";
 import { u as format } from "../_libs/date-fns.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/cv-CWOxtbbk.js
+//#region node_modules/.nitro/vite/services/ssr/assets/cv-RURVo4Mf.js
 var import_jsx_runtime = require_jsx_runtime();
 var parseSkillName = (name) => {
 	const trimmed = name.trim();
@@ -100,14 +100,14 @@ function CVPage() {
 							children: p.bio
 						})]
 					}),
-					academics.data && academics.data.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					academics && academics.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 						className: "mb-4 print:break-inside-avoid",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 							className: "text-lg font-bold text-neutral-900 uppercase tracking-wider mb-2 border-b border-neutral-200 pb-1",
 							children: "Education"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "space-y-3",
-							children: academics.data.map((acad) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							children: academics.map((acad) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex flex-row justify-between gap-4 print:break-inside-avoid",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex-1 min-w-0",
@@ -172,14 +172,14 @@ function CVPage() {
 							}, w?.id))
 						})]
 					}),
-					skills.data && skills.data.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					skills && skills.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 						className: "mb-4 print:break-inside-avoid",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 							className: "text-lg font-bold text-neutral-900 uppercase tracking-wider mb-2 border-b border-neutral-200 pb-1",
 							children: "Technical Skills"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "flex flex-wrap gap-2",
-							children: skills.data.map((skill) => {
+							children: skills.map((skill) => {
 								const displayName = skill?.name ? parseSkillName(skill.name) : "";
 								if (!displayName) return null;
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {

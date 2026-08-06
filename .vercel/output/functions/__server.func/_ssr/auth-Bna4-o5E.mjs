@@ -1,11 +1,11 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { t as supabase } from "./client-22bgQ9UQ.mjs";
+import { t as supabase } from "./client-DT5HszO0.mjs";
 import { i as require_react } from "../_libs/dnd-kit__accessibility+react.mjs";
-import { s as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
 import { _ as useRouter, g as useNavigate } from "../_libs/@tanstack/react-router+[...].mjs";
+import { s as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
 import { n as toast } from "../_libs/sonner.mjs";
 import { R as ArrowLeft, b as LoaderCircle, y as Lock } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/auth-DYMDFhiv.js
+//#region node_modules/.nitro/vite/services/ssr/assets/auth-Bna4-o5E.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function AuthPage() {

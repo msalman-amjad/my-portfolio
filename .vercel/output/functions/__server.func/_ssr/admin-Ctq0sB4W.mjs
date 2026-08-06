@@ -1,11 +1,11 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { t as supabase } from "./client-22bgQ9UQ.mjs";
-import { a as fetchSkills, i as fetchProjects, n as fetchCategories, o as fetchWorkExperience, r as fetchProfile, t as fetchAcademics } from "./portfolio-5DpBF_pN.mjs";
-import { i as require_react } from "../_libs/dnd-kit__accessibility+react.mjs";
-import { i as Slot, s as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
+import { t as supabase } from "./client-DT5HszO0.mjs";
+import { a as fetchSkills, i as fetchProjects, n as fetchCategories, o as fetchWorkExperience, r as fetchProfile, t as fetchAcademics } from "./portfolio-C5cS8AXT.mjs";
 import { t as cva } from "../_libs/class-variance-authority+clsx.mjs";
-import { n as cn, t as Input } from "./input-CdTd0dHn.mjs";
+import { t as cn } from "./utils-C_uf36nf.mjs";
+import { i as require_react } from "../_libs/dnd-kit__accessibility+react.mjs";
 import { g as useNavigate } from "../_libs/@tanstack/react-router+[...].mjs";
+import { i as Slot, s as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
 import { d as CSS, i as closestCenter, l as useSensor, r as PointerSensor, t as DndContext, u as useSensors } from "../_libs/@dnd-kit/core+[...].mjs";
 import { i as useQueryClient, n as useQuery } from "../_libs/tanstack__react-query.mjs";
 import { n as toast } from "../_libs/sonner.mjs";
@@ -18,17 +18,9 @@ import { n as getDefaultClassNames, t as DayPicker } from "../_libs/react-day-pi
 import { t as Root } from "../_libs/radix-ui__react-label.mjs";
 import { n as RadioGroupIndicator, r as RadioGroupItem$1, t as RadioGroup$1 } from "../_libs/@radix-ui/react-radio-group+[...].mjs";
 import { i as useSortable, n as arrayMove, r as rectSortingStrategy, t as SortableContext } from "../_libs/dnd-kit__sortable.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/admin-CrgL0zkE.js
+//#region node_modules/.nitro/vite/services/ssr/assets/admin-Ctq0sB4W.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var Textarea = import_react.forwardRef(({ className, ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-		className: cn("flex min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm", className),
-		ref,
-		...props
-	});
-});
-Textarea.displayName = "Textarea";
 var Popover = Root2;
 var PopoverTrigger = Trigger;
 var PopoverContent = import_react.forwardRef(({ className, align = "center", sideOffset = 4, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content2, {
@@ -189,6 +181,15 @@ function Field({ label, children, full }) {
 		})]
 	});
 }
+function Input({ value, onChange, placeholder, className = "", type = "text" }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+		type,
+		value,
+		onChange: (e) => onChange(e.target.value),
+		placeholder,
+		className: `w-full rounded-xl border border-border bg-background/60 px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 ${className}`
+	});
+}
 function MonthYearPicker({ value, onChange, placeholder, disabled }) {
 	let date;
 	if (value) {
@@ -228,6 +229,15 @@ function MonthYearPicker({ value, onChange, placeholder, disabled }) {
 				toYear: 2035
 			})
 		})]
+	});
+}
+function Textarea({ value, onChange, placeholder, rows = 3, className = "" }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+		value,
+		onChange: (e) => onChange(e.target.value),
+		placeholder,
+		rows,
+		className: `w-full rounded-xl border border-border bg-background/60 px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 ${className}`
 	});
 }
 function SaveBar({ onClick, loading }) {
@@ -1369,6 +1379,10 @@ function ProjectsManager() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
 								className: "px-4 py-3 hidden md:table-cell",
+								children: "Date"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+								className: "px-4 py-3 hidden md:table-cell",
 								children: "Tech"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
@@ -1386,6 +1400,10 @@ function ProjectsManager() {
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
 								className: "px-4 py-3 font-medium",
 								children: p.title ?? ""
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+								className: "px-4 py-3 text-muted-foreground hidden md:table-cell",
+								children: p.project_date ? format(new Date(p.project_date), "MMM yyyy") : "—"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
 								className: "px-4 py-3 text-muted-foreground hidden md:table-cell",
@@ -1415,7 +1433,7 @@ function ProjectsManager() {
 							})
 						]
 					}, p.id)), data.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-						colSpan: 4,
+						colSpan: 5,
 						className: "p-8 text-center text-sm text-muted-foreground",
 						children: "No projects yet"
 					}) })] })]

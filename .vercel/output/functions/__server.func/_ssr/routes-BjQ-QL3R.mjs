@@ -1,14 +1,14 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { t as supabase } from "./client-22bgQ9UQ.mjs";
-import { a as fetchSkills, i as fetchProjects, o as fetchWorkExperience, r as fetchProfile, t as fetchAcademics } from "./portfolio-5DpBF_pN.mjs";
+import { t as supabase } from "./client-DT5HszO0.mjs";
+import { a as fetchSkills, i as fetchProjects, o as fetchWorkExperience, r as fetchProfile, t as fetchAcademics } from "./portfolio-C5cS8AXT.mjs";
+import { t as cn } from "./utils-C_uf36nf.mjs";
 import { i as require_react } from "../_libs/dnd-kit__accessibility+react.mjs";
-import { s as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
-import { n as cn, t as Input } from "./input-CdTd0dHn.mjs";
 import { h as Link } from "../_libs/@tanstack/react-router+[...].mjs";
+import { s as require_jsx_runtime } from "../_libs/@radix-ui/react-arrow+[...].mjs";
 import { t as useSuspenseQuery } from "../_libs/tanstack__react-query.mjs";
 import { A as ExternalLink, D as Github, E as GraduationCap, L as Briefcase, M as ChevronRight, N as ChevronLeft, _ as Mail, c as Sparkles, g as Menu, h as MessageCircle, k as FileText, l as Search, m as Moon, o as Sun, p as Phone, t as X, w as Images, x as Linkedin, y as Lock, z as ArrowDown } from "../_libs/lucide-react.mjs";
 import { u as format } from "../_libs/date-fns.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-C9TPN8oD.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-BjQ-QL3R.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function useTheme() {
@@ -297,6 +297,15 @@ function SocialIcon({ href, label, children }) {
 		})]
 	});
 }
+var Input = import_react.forwardRef(({ className, type, ...props }, ref) => {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+		type,
+		className: cn("flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm", className),
+		ref,
+		...props
+	});
+});
+Input.displayName = "Input";
 function SectionHeader({ kicker, title, subtitle }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "mx-auto mb-12 max-w-2xl text-center",

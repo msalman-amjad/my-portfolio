@@ -1,8 +1,8 @@
 import { t as createClient } from "../_libs/supabase__supabase-js.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/client-22bgQ9UQ.js
+//#region node_modules/.nitro/vite/services/ssr/assets/client-DT5HszO0.js
 function createSupabaseClient() {
-	const SUPABASE_URL = typeof process !== "undefined" ? process.env?.SUPABASE_URL : void 0;
-	const SUPABASE_KEY = typeof process !== "undefined" ? process.env?.SUPABASE_ANON_KEY || process.env?.SUPABASE_PUBLISHABLE_KEY : void 0;
+	const SUPABASE_URL = "https://fpkwtudvgiwcojuykkmm.supabase.co";
+	const SUPABASE_KEY = "sb_publishable_DER1A5oSTBty6LQwRfx6KQ_6A6-3R2H";
 	try {
 		return createClient(SUPABASE_URL, SUPABASE_KEY, { auth: {
 			storage: typeof window !== "undefined" ? localStorage : void 0,
