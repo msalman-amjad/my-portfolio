@@ -119,7 +119,7 @@ export function Hero({ profile }: { profile: Profile }) {
                 to="/cv"
                 className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-[1.03] active:scale-100"
               >
-                <FileText className="h-4 w-4" /> View my detailed CV
+                <FileText className="h-4 w-4" /> View CV
               </Link>
               <a
                 href="#projects"
@@ -129,7 +129,7 @@ export function Hero({ profile }: { profile: Profile }) {
                 }}
                 className="glass inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
               >
-                Explore my software projects <ArrowDown className="h-4 w-4" />
+                See projects <ArrowDown className="h-4 w-4" />
               </a>
               <div className="flex items-center gap-2 pl-2">
                 {profile.github_url && (
