@@ -93,7 +93,8 @@ export function Hero({ profile }: { profile: Profile }) {
                   {profile?.avatar_url ? (
                     <img
                       src={profile.avatar_url}
-                      alt={profile?.full_name ?? ""}
+                      alt={`${profile?.full_name ?? "My"} professional headshot avatar`}
+                      loading="lazy"
                       className="h-full w-full object-cover"
                     />
                   ) : (
@@ -115,7 +116,7 @@ export function Hero({ profile }: { profile: Profile }) {
                 to="/cv"
                 className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-[1.03] active:scale-100"
               >
-                <FileText className="h-4 w-4" /> View CV
+                <FileText className="h-4 w-4" /> View my detailed CV
               </Link>
               <a
                 href="#projects"
@@ -125,16 +126,16 @@ export function Hero({ profile }: { profile: Profile }) {
                 }}
                 className="glass inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
               >
-                See my work <ArrowDown className="h-4 w-4" />
+                Explore my software projects <ArrowDown className="h-4 w-4" />
               </a>
               <div className="flex items-center gap-2 pl-2">
                 {profile.github_url && (
-                  <SocialIcon href={profile.github_url} label="GitHub">
+                  <SocialIcon href={profile.github_url} label="GitHub Profile">
                     <Github className="h-4 w-4" />
                   </SocialIcon>
                 )}
                 {profile.linkedin_url && (
-                  <SocialIcon href={profile.linkedin_url} label="LinkedIn">
+                  <SocialIcon href={profile.linkedin_url} label="LinkedIn Profile">
                     <Linkedin className="h-4 w-4" />
                   </SocialIcon>
                 )}
@@ -149,7 +150,8 @@ export function Hero({ profile }: { profile: Profile }) {
               {profile?.avatar_url ? (
                 <img
                   src={profile.avatar_url}
-                  alt={profile?.full_name ?? ""}
+                  alt={`${profile?.full_name ?? "My"} professional headshot avatar`}
+                  loading="lazy"
                   className="h-full w-full object-cover"
                 />
               ) : (

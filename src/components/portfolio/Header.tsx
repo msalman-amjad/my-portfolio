@@ -64,13 +64,17 @@ export function Header() {
 
           <nav className="hidden md:flex items-center gap-1">
             {NAV.map((n) => (
-              <button
+              <a
                 key={n.id}
-                onClick={() => scrollTo(n.id)}
+                href={`#${n.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo(n.id);
+                }}
                 className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
                 {n.label}
-              </button>
+              </a>
             ))}
           </nav>
 
@@ -107,13 +111,17 @@ export function Header() {
         {open && (
           <div className="glass mt-2 rounded-2xl p-2 md:hidden animate-fade-in">
             {NAV.map((n) => (
-              <button
+              <a
                 key={n.id}
-                onClick={() => scrollTo(n.id)}
+                href={`#${n.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo(n.id);
+                }}
                 className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium hover:bg-secondary"
               >
                 {n.label}
-              </button>
+              </a>
             ))}
             {/* Mobile admin link — authenticated only */}
             {isAuthed && (

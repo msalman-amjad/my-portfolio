@@ -66,6 +66,7 @@ export type Project = {
   github_url: string | null;
   video_url: string | null;
   linkedin_video_url: string | null;
+  project_date: string | null;
   sort_order: number;
   category_id: string | null;
   category?: { name: string } | null;

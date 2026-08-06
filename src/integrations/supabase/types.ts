@@ -125,6 +125,7 @@ export type Database = {
           title: string;
           updated_at: string;
           video_url: string | null;
+          project_date: string | null;
         };
         Insert: {
           category_id?: string | null;
@@ -146,6 +147,7 @@ export type Database = {
           title: string;
           updated_at?: string;
           video_url?: string | null;
+          project_date?: string | null;
         };
         Update: {
           category_id?: string | null;
@@ -167,6 +169,7 @@ export type Database = {
           title?: string;
           updated_at?: string;
           video_url?: string | null;
+          project_date?: string | null;
         };
         Relationships: [
           {

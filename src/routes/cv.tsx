@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchAcademics, fetchProfile, fetchProjects, fetchSkills, fetchWorkExperience } from "@/lib/portfolio";
 import { Loader2, Printer, ArrowLeft } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { format } from "date-fns";
 
 export const Route = createFileRoute("/cv")({
   head: () => ({
@@ -38,7 +39,13 @@ function CVPage() {
 
   // Featured-only filtered arrays
   const featuredWork = (work.data ?? []).filter((w) => w.is_featured_cv === true);
-  const featuredProjects = (projects.data ?? []).filter((p) => p.is_featured_cv === true);
+  const featuredProjects = (projects.data ?? [])
+    .filter((p) => p.is_featured_cv === true)
+    .sort((a, b) => {
+      if (!a.project_date) return 1;
+      if (!b.project_date) return -1;
+      return new Date(b.project_date).getTime() - new Date(a.project_date).getTime();
+    });
 
   if (loading) {
     return (
@@ -202,9 +209,16 @@ function CVPage() {
             </h3>
             <div className="space-y-3">
               {featuredProjects.map((proj) => (
-                <div key={proj?.id} className="flex flex-row justify-between gap-4 print:break-inside-avoid">
+                <div key={proj?.id} className="flex flex-row justify-between gap-4 print:break-inside-avoid mb-2">
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-base font-bold text-neutral-800 break-words">{proj?.title ?? ""}</h4>
+                    <div className="flex justify-between items-start">
+                      <h4 className="text-base font-bold text-neutral-800 break-words">{proj?.title ?? ""}</h4>
+                      {proj?.project_date && (
+                        <span className="text-sm font-semibold text-primary whitespace-nowrap ml-4">
+                          {format(new Date(proj.project_date), "MMM d, yyyy")}
+                        </span>
+                      )}
+                    </div>
                     {(proj?.cv_description || proj?.description) && (
                       <p className="text-sm text-neutral-700 leading-relaxed whitespace-pre-line break-words">
                         {proj.cv_description || proj.description}

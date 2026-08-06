@@ -705,7 +705,7 @@ function WorkExperienceRow({
             <Checkbox
               id={`ongoing-work-${item.id}`}
               checked={f.is_ongoing || false}
-              onCheckedChange={(c) => setF({ ...f, is_ongoing: !!c })}
+              onCheckedChange={(c: boolean | "indeterminate") => setF({ ...f, is_ongoing: !!c })}
             />
             <label
               htmlFor={`ongoing-work-${item.id}`}
@@ -910,7 +910,7 @@ function AcademicRow({
             <Checkbox
               id={`ongoing-${item.id}`}
               checked={f.is_ongoing || false}
-              onCheckedChange={(c) => setF({ ...f, is_ongoing: !!c })}
+              onCheckedChange={(c: boolean | "indeterminate") => setF({ ...f, is_ongoing: !!c })}
             />
             <label
               htmlFor={`ongoing-${item.id}`}
@@ -1223,6 +1223,7 @@ function ProjectsManager() {
       category_id: null,
       is_featured_cv: false,
       cv_description: null,
+      project_date: null,
     } as Project);
   };
 
@@ -1405,6 +1406,7 @@ function ProjectEditor({ project, onClose }: { project: Project; onClose: () => 
         category_id: f.category_id || null,
         is_featured_cv: f.is_featured_cv || false,
         cv_description: f.cv_description || null,
+        project_date: f.project_date || null,
       };
       console.log("Project Payload:", payload);
 
@@ -1468,6 +1470,10 @@ function ProjectEditor({ project, onClose }: { project: Project; onClose: () => 
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
           <Field label="Title *">
             <Input value={f.title} onChange={(v) => setF({ ...f, title: v })} placeholder="Project title" />
+          </Field>
+
+          <Field label="Project Date (optional)">
+            <Input type="date" value={f.project_date ?? ""} onChange={(v) => setF({ ...f, project_date: v })} />
           </Field>
 
           <Field label="Category (optional)">
@@ -1800,14 +1806,17 @@ function Input({
   onChange,
   placeholder,
   className = "",
+  type = "text",
 }: {
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
   className?: string;
+  type?: string;
 }) {
   return (
     <input
+      type={type}
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}

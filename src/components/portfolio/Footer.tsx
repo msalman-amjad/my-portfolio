@@ -14,15 +14,15 @@ export function Footer({ profile }: { profile: Profile }) {
       <div className="mx-auto max-w-6xl px-4">
         <div className="glass-strong grid gap-8 rounded-3xl p-8 md:grid-cols-3">
           <div>
-            <h3 className="text-2xl font-bold gradient-text">{profile.full_name}</h3>
+            <h2 className="text-2xl font-bold gradient-text">{profile.full_name}</h2>
             <p className="mt-2 text-sm text-muted-foreground">{profile.title}</p>
             <p className="mt-4 text-xs text-muted-foreground">© {year} All rights reserved.</p>
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">
               Get in touch
-            </h4>
+            </h3>
             <ul className="mt-3 space-y-2 text-sm">
               {profile.email && (
                 <li>
@@ -60,9 +60,9 @@ export function Footer({ profile }: { profile: Profile }) {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-primary">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">
               Find me online
-            </h4>
+            </h3>
             <div className="mt-3 flex gap-2">
               {profile.github_url && (
                 <a
@@ -73,6 +73,7 @@ export function Footer({ profile }: { profile: Profile }) {
                   aria-label="GitHub"
                 >
                   <Github className="h-4 w-4" />
+                  <span className="sr-only">Visit my GitHub profile</span>
                 </a>
               )}
               {profile.linkedin_url && (
@@ -84,6 +85,7 @@ export function Footer({ profile }: { profile: Profile }) {
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="h-4 w-4" />
+                  <span className="sr-only">Visit my LinkedIn profile</span>
                 </a>
               )}
             </div>

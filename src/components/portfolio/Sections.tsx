@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { format } from "date-fns";
 import {
   GraduationCap,
   Sparkles,
@@ -110,7 +111,10 @@ export function WorkExperienceSection({ items }: { items: WorkExperience[] }) {
                   <h3 className="mt-2 text-lg font-bold text-left">{it.job_title}</h3>
                   <p className="text-sm font-medium text-foreground text-left">{it.company}</p>
                   {it.description && (
-                    <p className="mt-3 text-sm text-muted-foreground whitespace-pre-line text-left">{it.description}</p>
+                    <p className="mt-3 text-sm text-muted-foreground whitespace-pre-line text-left">
+                      {it.description}
+                      {/* TODO (SEO): Expand on the system architecture, specific technologies used, and the engineering problems solved in this role to improve content quality. */}
+                    </p>
                   )}
                 </div>
               </li>
@@ -221,7 +225,13 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState<Project | null>(null);
   const [categorySearch, setCategorySearch] = useState("");
 
-  const filteredProjects = projects.filter((p) => {
+  const sortedProjects = [...projects].sort((a, b) => {
+    if (!a.project_date) return 1;
+    if (!b.project_date) return -1;
+    return new Date(b.project_date).getTime() - new Date(a.project_date).getTime();
+  });
+
+  const filteredProjects = sortedProjects.filter((p) => {
     if (!categorySearch.trim()) return true;
     const catName = p.category?.name || "";
     return catName.toLowerCase().includes(categorySearch.trim().toLowerCase());
@@ -253,16 +263,20 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
           {filteredProjects.map((p) => {
             const carouselImages = p.project_images?.length ? p.project_images : p.images;
             return (
-              <button
+              <article
                 key={p.id}
                 onClick={() => setActive(p)}
-                className="glass card-hover group overflow-hidden rounded-2xl text-left"
+                tabIndex={0}
+                role="button"
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setActive(p); }}
+                className="glass card-hover group overflow-hidden rounded-2xl text-left cursor-pointer"
               >
                 <div className="relative aspect-video overflow-hidden">
                   {p.cover_image ? (
                     <img
                       src={p.cover_image}
-                      alt={p.title}
+                      alt={`${p.title} project interface screenshot`}
+                      loading="lazy"
                       className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110"
                     />
                   ) : (
@@ -279,6 +293,11 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                     {p.category && (
                       <span className="inline-block mb-3 rounded-full bg-primary/10 text-primary border border-primary/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest">
                         {p.category.name}
+                      </span>
+                    )}
+                    {p.project_date && (
+                      <span className="inline-block mb-3 ml-2 rounded-full bg-secondary text-secondary-foreground border border-secondary/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest">
+                        {format(new Date(p.project_date), "MMM d, yyyy")}
                       </span>
                     )}
                     <h3 className="text-xl font-bold group-hover:text-primary transition-colors">
@@ -310,7 +329,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                     )}
                   </div>
                 </div>
-              </button>
+              </article>
             );
           })}
         </div>
@@ -383,7 +402,8 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                 <img
                   key={src}
                   src={src}
-                  alt={`${project.title} — image ${i + 1}`}
+                  alt={`${project.title} — interface screenshot ${i + 1}`}
+                  loading="lazy"
                   className={`absolute inset-0 h-full w-full object-contain transition-all duration-500 ${
                     i === idx
                       ? "opacity-100 scale-100"
@@ -440,6 +460,11 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         {/* ── Content ────────────────────────────────────────────────────── */}
         <div className="space-y-5 p-6 md:p-8">
           <div>
+            {project.project_date && (
+              <span className="inline-block mb-2 rounded-full bg-secondary text-secondary-foreground border border-secondary/20 px-3 py-1 text-xs font-bold uppercase tracking-widest">
+                {format(new Date(project.project_date), "MMMM d, yyyy")}
+              </span>
+            )}
             <h3 className="text-2xl font-bold md:text-3xl">{project.title}</h3>
           </div>
 
@@ -454,7 +479,10 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             ))}
           </div>
 
-          <p className="whitespace-pre-line leading-relaxed text-sm">{project.description}</p>
+          <p className="whitespace-pre-line leading-relaxed text-sm">
+            {project.description}
+            {/* TODO (SEO): Expand on the system architecture, specific technologies used, and the engineering problems solved for this project to improve content quality. */}
+          </p>
 
           {/* ── LinkedIn Walkthrough Video Link ──────────────────────────── */}
           {project.linkedin_video_url && (
@@ -468,7 +496,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                 <Linkedin className="h-5 w-5" />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-semibold text-[#0A66C2]">View Walkthrough Video</p>
+                <p className="text-sm font-semibold text-[#0A66C2]">View {project.title} LinkedIn Walkthrough</p>
                 <p className="text-xs text-muted-foreground mt-0.5">
                   To view the walkthrough video please visit my LinkedIn post →
                 </p>
@@ -486,7 +514,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                 href={formatExternalUrl(project.live_url)}
                 className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:scale-[1.03] transition-transform"
               >
-                <ExternalLink className="h-4 w-4" /> View Live
+                <ExternalLink className="h-4 w-4" /> View deployed {project.title} application
               </a>
             )}
 
@@ -497,7 +525,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                 href={formatExternalUrl(project.github_url)}
                 className="glass inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold hover:scale-[1.03] transition-transform"
               >
-                <Github className="h-4 w-4" /> Source
+                <Github className="h-4 w-4" /> View {project.title} source code
               </a>
             )}
           </div>
