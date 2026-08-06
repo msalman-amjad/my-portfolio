@@ -96,6 +96,7 @@ export function ProjectsManager() {
           <thead className="bg-secondary/50 text-left text-xs uppercase tracking-wider text-muted-foreground">
             <tr>
               <th className="px-4 py-3">Title</th>
+              <th className="px-4 py-3 hidden md:table-cell">Date</th>
               <th className="px-4 py-3 hidden md:table-cell">Tech</th>
               <th className="px-4 py-3 hidden md:table-cell">Live</th>
               <th className="px-4 py-3 text-right">Actions</th>
@@ -105,6 +106,9 @@ export function ProjectsManager() {
             {data.map((p) => (
               <tr key={p.id} className="border-t border-border/50">
                 <td className="px-4 py-3 font-medium">{p.title ?? ""}</td>
+                <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">
+                  {p.project_date ? format(new Date(p.project_date), "MMM yyyy") : "—"}
+                </td>
                 <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">
                   {getTechArray(p.technologies).slice(0, 3).join(", ")}
                 </td>
@@ -138,7 +142,7 @@ export function ProjectsManager() {
             ))}
             {data.length === 0 && (
               <tr>
-                <td colSpan={4} className="p-8 text-center text-sm text-muted-foreground">
+                <td colSpan={5} className="p-8 text-center text-sm text-muted-foreground">
                   No projects yet
                 </td>
               </tr>
