@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, memo } from "react";
-import { format } from "date-fns";
+import { format, parseISO } from "date-fns";
 import {
   GraduationCap,
   Sparkles,
@@ -308,7 +308,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                   )}
                   {p.project_date && (
                     <span className="inline-block mb-3 ml-2 rounded-full bg-secondary text-secondary-foreground border border-secondary/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest">
-                      {format(new Date(p.project_date), "MMM d, yyyy")}
+                      {format(parseISO(p.project_date), "MMM d, yyyy")}
                     </span>
                   )}
                   <h3 className="text-xl font-bold group-hover:text-primary transition-colors">
@@ -475,7 +475,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           <div>
             {project.project_date && (
               <span className="inline-block mb-2 rounded-full bg-secondary text-secondary-foreground border border-secondary/20 px-3 py-1 text-xs font-bold uppercase tracking-widest">
-                {format(new Date(project.project_date), "MMMM d, yyyy")}
+                {format(parseISO(project.project_date), "MMMM d, yyyy")}
               </span>
             )}
             <h3 className="text-2xl font-bold md:text-3xl">{project.title}</h3>
