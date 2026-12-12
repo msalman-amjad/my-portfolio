@@ -29,7 +29,7 @@ import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { format, parse } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { DndContext, closestCenter, PointerSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { SortableContext, useSortable, arrayMove, rectSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -136,9 +136,16 @@ export function ProjectsManager() {
           <tbody>
             {data.map((p) => (
               <tr key={p.id} className="border-t border-border/50">
-                <td className="px-4 py-3 font-medium">{p.title ?? ""}</td>
+                <td className="px-4 py-3 font-medium">
+                  {p.title ?? ""}
+                  {p.project_date && (
+                    <span className="block text-xs font-normal text-muted-foreground md:hidden">
+                      {format(parseISO(p.project_date), "MMM d, yyyy")}
+                    </span>
+                  )}
+                </td>
                 <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">
-                  {p.project_date ? format(new Date(p.project_date), "MMM yyyy") : "—"}
+                  {p.project_date ? format(parseISO(p.project_date), "MMM d, yyyy") : "—"}
                 </td>
                 <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">
                   {getTechArray(p.technologies).slice(0, 3).join(", ")}
@@ -356,13 +363,9 @@ function ProjectEditor({ project, onClose }: { project: Project; onClose: () => 
 
           <Field label="Project Date (optional)">
             <MonthYearPicker
+              fullDate
               value={f.project_date ?? ""}
-              onChange={(v) =>
-                setF({
-                  ...f,
-                  project_date: v ? format(parse(v, "MMMM yyyy", new Date()), "yyyy-MM-dd") : null,
-                })
-              }
+              onChange={(v) => setF({ ...f, project_date: v || null })}
               placeholder="Select Date"
             />
           </Field>
