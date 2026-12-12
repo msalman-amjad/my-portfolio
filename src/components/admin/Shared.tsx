@@ -19,7 +19,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { format, parse } from "date-fns";
+import { format, parse, parseISO } from "date-fns";
 
 export function Header({
   title,
@@ -86,18 +86,20 @@ export function MonthYearPicker({
   onChange,
   placeholder,
   disabled,
+  fullDate = false,
 }: {
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
   disabled?: boolean;
+  fullDate?: boolean;
 }) {
   // value is expected as "MMMM yyyy" e.g., "April 2019" or standard "yyyy-MM" fallback.
   // We'll try to parse it. If empty, date is undefined.
   let date: Date | undefined;
   if (value) {
     // Try parsing "MMMM yyyy"
-    date = parse(value, "MMMM yyyy", new Date());
+    date = fullDate ? parseISO(value) : parse(value, "MMMM yyyy", new Date());
     if (isNaN(date.getTime())) {
       // fallback to native yyyy-MM
       const [y, m] = value.split("-");
@@ -120,7 +122,7 @@ export function MonthYearPicker({
             !date ? "text-muted-foreground" : ""
           } ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
         >
-          {date ? format(date, "MMMM yyyy") : placeholder || "Select Date"}
+          {date ? format(date, fullDate ? "MMMM d, yyyy" : "MMMM yyyy") : placeholder || "Select Date"}
           <CalendarIcon className="h-4 w-4 opacity-50" />
         </button>
       </PopoverTrigger>
@@ -130,7 +132,7 @@ export function MonthYearPicker({
           selected={date}
           onSelect={(d) => {
             if (d) {
-              onChange(format(d, "MMMM yyyy"));
+              onChange(format(d, fullDate ? "yyyy-MM-dd" : "MMMM yyyy"));
               setIsOpen(false);
             }
           }}
