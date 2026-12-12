@@ -357,7 +357,12 @@ function ProjectEditor({ project, onClose }: { project: Project; onClose: () => 
           <Field label="Project Date (optional)">
             <MonthYearPicker
               value={f.project_date ?? ""}
-              onChange={(v) => setF({ ...f, project_date: v })}
+              onChange={(v) =>
+                setF({
+                  ...f,
+                  project_date: v ? format(parse(v, "MMMM yyyy", new Date()), "yyyy-MM-dd") : null,
+                })
+              }
               placeholder="Select Date"
             />
           </Field>
