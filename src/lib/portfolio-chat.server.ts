@@ -5,6 +5,20 @@ export const outOfScope = "I can't answer that. I can only answer questions abou
 
 const selection = z.object({ ids: z.array(z.string()).max(4) }).strict();
 
+function formatTechnologies(value: unknown): string {
+  if (Array.isArray(value)) return value.filter((item): item is string => typeof item === "string").join(", ");
+  if (typeof value !== "string") return "";
+  if (value.trim().startsWith("[")) {
+    try {
+      const parsed: unknown = JSON.parse(value);
+      if (Array.isArray(parsed)) return formatTechnologies(parsed);
+    } catch {
+      return value;
+    }
+  }
+  return value;
+}
+
 async function loadFacts(): Promise<{ id: string; text: string }[]> {
   const [profile, projects, work, skills, education] = await Promise.all([
     fetchProfile(), fetchProjects(), fetchWorkExperience(), fetchSkills(), fetchAcademics(),
@@ -18,7 +32,7 @@ async function loadFacts(): Promise<{ id: string; text: string }[]> {
     ...projects.filter(({ title }) => !title.startsWith("ERR:")).slice(0, 30)
       .map((project, index) => ({
         id: `project-${index}`,
-        text: [project.title, project.description?.slice(0, 800), project.technologies?.join(", ")].filter(Boolean).join("\n"),
+        text: [project.title, project.description?.slice(0, 800), formatTechnologies(project.technologies)].filter(Boolean).join("\n"),
       })),
     ...work.slice(0, 12).map((job, index) => ({
       id: `work-${index}`,
