@@ -7,8 +7,9 @@ import { supabase } from "@/integrations/supabase/client";
 
 const NAV = [
   { id: "home", label: "Home" },
-  { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
+  { id: "skills", label: "Skills" },
+  { id: "work", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
 ];
@@ -44,7 +45,7 @@ export function Header() {
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
     setOpen(false);
   };
 
@@ -56,12 +57,12 @@ export function Header() {
       )}
     >
       <div className="mx-auto max-w-6xl px-4">
-        <div className="glass-strong flex items-center justify-between rounded-2xl px-4 py-3 shadow-glow">
+        <div className="studio-nav glass-strong flex items-center justify-between rounded-2xl px-4 py-3 shadow-glow">
           <button
             onClick={() => scrollTo("home")}
             className="text-lg font-bold tracking-tight gradient-text"
           >
-            ◆ Portfolio
+            MS<span aria-hidden="true">.</span>
           </button>
 
           <nav className="hidden md:flex items-center gap-1">

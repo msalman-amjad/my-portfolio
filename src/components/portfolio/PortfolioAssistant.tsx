@@ -38,7 +38,7 @@ export function PortfolioAssistant() {
 
   return (
     <Dialog>
-      <DialogTrigger className="glass fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg sm:right-6 sm:bottom-6">
+      <DialogTrigger className="studio-assistant fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg sm:right-6 sm:bottom-6">
         <MessageCircle className="h-4 w-4" aria-hidden="true" /> Ask about Salman
       </DialogTrigger>
       <DialogContent className="max-h-[85dvh] overflow-auto">
