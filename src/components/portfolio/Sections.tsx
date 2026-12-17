@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo, memo } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo, memo } from "react";
 import { format, parseISO } from "date-fns";
 import {
   GraduationCap,
@@ -16,6 +16,27 @@ import {
 } from "lucide-react";
 import type { Academic, Project, Skill, WorkExperience } from "@/lib/portfolio";
 import { Input } from "@/components/ui/input";
+
+function useSectionReveal() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const section = ref.current;
+    if (!section || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (section.getBoundingClientRect().top < window.innerHeight) return;
+    section.dataset.reveal = "pending";
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      section.dataset.reveal = "visible";
+      observer.disconnect();
+    }, { threshold: 0, rootMargin: "0px 0px -32px 0px" });
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      delete section.dataset.reveal;
+    };
+  }, []);
+  return ref;
+}
 
 function SectionHeader({
   kicker,
@@ -38,8 +59,9 @@ function SectionHeader({
 }
 
 export const EducationSection = memo(function EducationSection({ items }: { items: Academic[] }) {
+  const reveal = useSectionReveal();
   return (
-    <section id="education" className="py-24">
+    <section ref={reveal} id="education" className="py-24 studio-education scroll-section">
       <div className="mx-auto max-w-5xl px-4">
         <SectionHeader
           kicker="Journey"
@@ -90,9 +112,10 @@ export const WorkExperienceSection = memo(function WorkExperienceSection({
 }: {
   items: WorkExperience[];
 }) {
+  const reveal = useSectionReveal();
   if (!items || items.length === 0) return null;
   return (
-    <section id="work" className="py-24">
+    <section ref={reveal} id="work" className="py-24 studio-work scroll-section">
       <div className="mx-auto max-w-5xl px-4">
         <SectionHeader
           kicker="Career"
@@ -130,9 +153,10 @@ export const WorkExperienceSection = memo(function WorkExperienceSection({
 });
 
 export const SkillsSection = memo(function SkillsSection({ skills }: { skills: Skill[] }) {
+  const reveal = useSectionReveal();
   if (!skills || skills.length === 0) return null;
   return (
-    <section id="skills" className="py-24">
+    <section ref={reveal} id="skills" className="py-24 studio-skills scroll-section">
       <div className="mx-auto max-w-5xl px-4">
         <SectionHeader
           kicker="Toolbox"

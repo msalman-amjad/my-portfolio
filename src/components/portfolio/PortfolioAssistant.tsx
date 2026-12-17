@@ -41,7 +41,7 @@ export function PortfolioAssistant() {
       <DialogTrigger className="studio-assistant fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg sm:right-6 sm:bottom-6">
         <MessageCircle className="h-4 w-4" aria-hidden="true" /> Ask about Salman
       </DialogTrigger>
-      <DialogContent className="max-h-[85dvh] overflow-auto">
+      <DialogContent className="assistant-dialog max-h-[85dvh] overflow-auto">
         <DialogHeader>
           <DialogTitle>Ask about Salman</DialogTitle>
           <DialogDescription>
@@ -55,7 +55,7 @@ export function PortfolioAssistant() {
             placeholder="What machine learning projects has Salman built?"
             className="rounded-lg border border-input bg-background p-3 text-sm" />
           <button type="submit" disabled={busy || !question.trim()}
-            className="justify-self-start rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50">
+            className="assistant-submit justify-self-start rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50">
             {busy ? "Getting an answer." : "Ask"}
           </button>
         </form>

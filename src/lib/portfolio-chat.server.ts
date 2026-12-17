@@ -47,19 +47,38 @@ export function isGeneralInstruction(question: string) {
   return /^(?:\s*(?:please|can you|could you|i want you to|tell me)\s+)*\s*(?:(?:how (?:do|can|should|would) (?:i|we)|how to)\s+(?:make|brew|cook)\b(?!.*\bsalman\b)|(?:make|brew|cook)\s+(?:me\s+)?(?:some\s+|a\s+)?tea\b)/i.test(question);
 }
 
+function answerFromFacts(question: string, facts: Awaited<ReturnType<typeof loadFacts>>) {
+  const query = question.toLowerCase().trim().replace(/[?.!]+$/, "");
+  const namedProject = facts.find(({ id, text }) => {
+    const title = text.split("\n")[0].toLowerCase();
+    return id.startsWith("project-") && title.length > 3 &&
+      [title, `what is ${title}`, `tell me about ${title}`, `what is salman's ${title} project`].includes(query);
+  });
+  const group =
+    /^(who is (muhammad )?salman|tell me about (muhammad )?salman|who are you|about salman)$/.test(query) ? "profile" :
+    /^(what are salman's skills|what skills does salman have|skills)$/.test(query) ? "skills" :
+    /^(where does salman study|what is salman's education|education)$/.test(query) ? "education-" :
+    /^(what is salman's work experience|where has salman worked|work experience)$/.test(query) ? "work-" :
+    /^(what projects has salman built|what are salman's projects|projects)$/.test(query) ? "project-" : "";
+  const answer = namedProject?.text ?? (group ? facts.filter(({ id }) => id.startsWith(group)).slice(0, 3).map(({ text }) => text).join("\n\n") : "");
+  return { status: 200, body: { answer: answer || outOfScope } };
+}
+
 export async function answerPortfolioQuestion(question: string) {
   if (isGeneralInstruction(question)) return { status: 200, body: { answer: outOfScope } };
 
   const apiKey = process.env.GROQ_API_KEY;
   const model = process.env.GROQ_MODEL;
   const unavailable = { status: 503, body: { error: "The assistant is unavailable. You can still browse projects or view the CV." } };
-  if (!apiKey || !model) {
-    console.warn("Portfolio assistant settings are missing", { hasApiKey: Boolean(apiKey), hasModel: Boolean(model) });
+  let facts: Awaited<ReturnType<typeof loadFacts>>;
+  try {
+    facts = await loadFacts();
+  } catch {
     return unavailable;
   }
+  if (!apiKey || !model) return answerFromFacts(question, facts);
 
   try {
-    const facts = await loadFacts();
     const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
@@ -76,21 +95,18 @@ export async function answerPortfolioQuestion(question: string) {
       }),
       signal: AbortSignal.timeout(12000),
     });
-    if (response.status === 429) {
-      return { status: 429, body: { error: "The assistant is busy. Please try again later." } };
-    }
     if (!response.ok) {
       console.warn("Groq portfolio request failed", { status: response.status });
-      return unavailable;
+      return answerFromFacts(question, facts);
     }
     const data = await response.json();
     const content: unknown = data?.choices?.[0]?.message?.content;
     if (typeof content !== "string" || !content.trim()) {
       console.warn("Groq returned no portfolio selection", { finishReason: data?.choices?.[0]?.finish_reason });
-      return unavailable;
+      return answerFromFacts(question, facts);
     }
     const selected = selection.safeParse(JSON.parse(content));
-    if (!selected.success) return unavailable;
+    if (!selected.success) return answerFromFacts(question, facts);
     const records = new Map(facts.map(({ id, text }) => [id, text]));
     const answer = Array.from(new Set(selected.data.ids))
       .map((id) => records.get(id))
@@ -99,6 +115,6 @@ export async function answerPortfolioQuestion(question: string) {
     return { status: 200, body: { answer: answer || outOfScope } };
   } catch (error) {
     console.warn("Portfolio assistant request failed", { errorType: error instanceof Error ? error.name : "Unknown" });
-    return unavailable;
+    return answerFromFacts(question, facts);
   }
 }
