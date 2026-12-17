@@ -394,7 +394,7 @@
 }
 
 /* Forest green and warm brass for the public portfolio. */
-.portfolio-page {
+.portfolio-page, .portfolio-admin {
   --background: #f5f5ed;
   --foreground: #192b24;
   --muted-foreground: #4d6056;
@@ -462,3 +462,42 @@
   .scroll-section[data-reveal="visible"] :is(ol > li,.studio-skill):nth-child(2) { transition-delay: 90ms; }
   .scroll-section[data-reveal="visible"] :is(ol > li,.studio-skill):nth-child(n+3) { transition-delay: 170ms; }
 }
+
+.portfolio-admin {
+  --card: var(--glass);
+  --card-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --input: var(--border);
+  --ring: var(--primary);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+.pass-photo img, .portrait-preview {
+  filter: grayscale(1) contrast(1.2) brightness(.77);
+  object-position: 50% 30%;
+}
+.portfolio-page .pass-photo { background: #101413; }
+.studio-skills {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .7rem;
+}
+.studio-skills .studio-skill {
+  min-height: 0;
+  flex-direction: row;
+  align-items: center;
+  padding: .8rem;
+  overflow-wrap: anywhere;
+}
+@media(min-width: 740px) {
+  .studio-skills { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+.assistant-dialog {
+  max-height: min(83dvh, 37rem);
+  grid-template-rows: auto auto minmax(0,1fr) auto;
+  overflow: hidden;
+}
+.assistant-form { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: .65rem; }
+.assistant-form textarea { min-height: 2.6rem; max-height: 6rem; resize: vertical; }
+.assistant-submit { min-height: 2.6rem; }
+.assistant-answer { overflow-y: auto; overflow-wrap: anywhere; }
+.assistant-answer:not(:empty) { padding: .75rem; border: 1px solid #76a88a50; border-radius: .65rem; }

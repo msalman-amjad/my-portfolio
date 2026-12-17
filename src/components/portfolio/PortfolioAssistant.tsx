@@ -41,16 +41,16 @@ export function PortfolioAssistant() {
       <DialogTrigger className="studio-assistant fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg sm:right-6 sm:bottom-6">
         <MessageCircle className="h-4 w-4" aria-hidden="true" /> Ask about Salman
       </DialogTrigger>
-      <DialogContent className="assistant-dialog max-h-[85dvh] overflow-auto">
+      <DialogContent className="assistant-dialog">
         <DialogHeader>
           <DialogTitle>Ask about Salman</DialogTitle>
           <DialogDescription>
-            Ask about his published projects, skills, education, or experience. Questions are processed by Groq.
+            Ask about Salman’s projects, skills, education, or work experience.
           </DialogDescription>
         </DialogHeader>
-        <form className="grid gap-3" onSubmit={ask}>
-          <label className="text-sm font-medium" htmlFor="portfolio-question">Your question</label>
-          <textarea id="portfolio-question" rows={3} maxLength={500} required value={question}
+        <form className="assistant-form" onSubmit={ask}>
+          <label className="sr-only" htmlFor="portfolio-question">Your question</label>
+          <textarea id="portfolio-question" rows={1} maxLength={500} required value={question}
             onChange={(event) => setQuestion(event.target.value)}
             placeholder="What machine learning projects has Salman built?"
             className="rounded-lg border border-input bg-background p-3 text-sm" />
@@ -59,7 +59,7 @@ export function PortfolioAssistant() {
             {busy ? "Getting an answer." : "Ask"}
           </button>
         </form>
-        <div role="status" className="whitespace-pre-wrap text-sm">{error || answer}</div>
+        <div role="status" className="assistant-answer whitespace-pre-wrap text-sm" tabIndex={error || answer ? 0 : undefined}>{error || answer}</div>
         <Link to="/cv" className="text-sm underline">View CV</Link>
       </DialogContent>
     </Dialog>

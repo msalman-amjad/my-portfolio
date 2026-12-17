@@ -90,7 +90,7 @@ function AdminPage() {
 
   if (isAdmin === false) {
     return (
-      <div className="flex min-h-screen items-center justify-center hero-bg px-4">
+      <div className="portfolio-admin flex min-h-screen items-center justify-center hero-bg px-4">
         <div className="glass-strong max-w-md rounded-3xl p-8 text-center">
           <h2 className="text-xl font-bold">No admin access</h2>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -118,7 +118,7 @@ function AdminPage() {
   ];
 
   return (
-    <div className="min-h-screen hero-bg">
+    <div className="portfolio-admin min-h-screen hero-bg">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 md:flex-row">
         <aside className="glass-strong h-fit rounded-2xl p-4 md:sticky md:top-6 md:w-64">
           <div className="mb-4 flex items-center gap-2 px-2">

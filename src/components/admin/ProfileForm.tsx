@@ -222,16 +222,16 @@ export function ProfileForm() {
             onChange={(v) => setForm((f) => ({ ...f, whatsapp: v }))}
           />
         </Field>
-        <Field label="Avatar Image">
+        <Field label="Homepage portrait">
           <div className="flex flex-col gap-2">
             {!form.avatar_url ? (
-              <ImageUpload onUpload={(urls) => setForm((f) => ({ ...f, avatar_url: urls[0] }))} />
+              <ImageUpload onUpload={(urls) => { if (urls[0]) setForm((f) => ({ ...f, avatar_url: urls[0] })); }} />
             ) : (
               <div className="flex items-center gap-4 mt-1">
                 <img
                   src={form.avatar_url}
-                  alt="Avatar"
-                  className="w-24 h-24 rounded-full object-cover border-2 border-border"
+                  alt="Homepage portrait preview"
+                  className="portrait-preview h-28 w-24 rounded-lg object-cover border border-border"
                 />
                 <div className="flex flex-col gap-2">
                   <ImageUpload
@@ -248,6 +248,7 @@ export function ProfileForm() {
               </div>
             )}
           </div>
+          <p className="mt-2 text-xs text-muted-foreground">Upload a replacement, then save your profile to update the hanging card. The card displays the photo in black and white.</p>
         </Field>
         <Field label="GitHub URL">
           <Input

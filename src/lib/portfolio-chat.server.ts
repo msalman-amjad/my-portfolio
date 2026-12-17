@@ -25,7 +25,7 @@ async function loadFacts(): Promise<{ id: string; text: string }[]> {
   ]);
   if (!profile.full_name || profile.full_name.startsWith("ERR:")) throw new Error("Portfolio unavailable");
   return [
-    { id: "profile", text: [profile.full_name, profile.title, profile.bio?.slice(0, 1000)].filter(Boolean).join("\n") },
+    { id: "profile", text: `${profile.full_name.trim().split(/\s+/).map((part) => part[0].toUpperCase() + part.slice(1).toLowerCase()).join(" ")} builds full-stack web applications and works on applied machine learning projects. His work includes Retail Lens, a tool that groups customers by purchasing behavior.` },
     { id: "cv", text: "You can open Salman's CV using the View CV link." },
     { id: "contact", text: "Use the public contact links on the homepage to get in touch with Salman." },
     { id: "skills", text: "Skills listed on the portfolio: " + skills.map(({ name }) => name).filter((name) => !name.startsWith("ERR:")).slice(0, 60).join(", ") },
