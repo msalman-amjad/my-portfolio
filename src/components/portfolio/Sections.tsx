@@ -27,7 +27,7 @@ function SectionHeader({
   subtitle?: string;
 }) {
   return (
-    <div className="mx-auto mb-12 max-w-2xl text-center">
+    <div className="studio-section-title mb-10">
       <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
         {kicker}
       </span>
@@ -139,11 +139,11 @@ export const SkillsSection = memo(function SkillsSection({ skills }: { skills: S
           title="Skills & Expertise"
           subtitle="The technologies I reach for to ship great products."
         />
-        <div className="flex flex-wrap gap-3 justify-center">
+        <div className="studio-skills">
           {skills.map((s) => (
             <span
               key={s.id}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 hover:scale-105 transition-all duration-200 cursor-default"
+              className="studio-skill"
             >
               <Sparkles className="h-3.5 w-3.5 opacity-70" />
               {s.name}
@@ -268,7 +268,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="studio-projects">
           {filteredProjects.map((p) => {
             const carouselImages = p.project_images?.length ? p.project_images : p.images;
             return (
@@ -278,11 +278,11 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                 tabIndex={0}
                 role="button"
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") setActive(p);
+                  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActive(p); }
                 }}
-                className="glass card-hover group overflow-hidden rounded-2xl text-left cursor-pointer"
+                className="studio-project glass card-hover group overflow-hidden rounded-2xl text-left cursor-pointer"
               >
-                <div className="relative aspect-video overflow-hidden">
+                <div className="studio-project-image relative aspect-video overflow-hidden">
                   {p.cover_image ? (
                     <img
                       src={p.cover_image}

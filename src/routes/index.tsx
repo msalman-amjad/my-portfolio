@@ -63,10 +63,10 @@ function Index() {
       <Header />
       <main>
         <Hero profile={profile} />
-        <ProjectsSection projects={projects} />
+        <EducationSection items={academics} />
         <SkillsSection skills={skills} />
         <WorkExperienceSection items={work} />
-        <EducationSection items={academics} />
+        <ProjectsSection projects={projects} />
         <LanguagesSection languages={profile.languages ?? []} />
       </main>
       <Footer profile={profile} />

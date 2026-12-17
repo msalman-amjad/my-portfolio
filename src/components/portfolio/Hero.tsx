@@ -1,196 +1,127 @@
-import { useEffect, useState, useMemo } from "react";
-import { Download, Github, Linkedin, ArrowDown, FileText } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownRight, ArrowUpRight, Github, GripHorizontal, Linkedin, Mail } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { Profile } from "@/lib/portfolio";
-function useTyping(words: string[], speed = 80, pause = 2500) {
-  const [text, setText] = useState("");
-  const [i, setI] = useState(0);
-  const [deleting, setDeleting] = useState(false);
+
+function Portrait({ profile }: { profile: Profile }) {
+  const rig = useRef<HTMLDivElement>(null);
+  const [flipped, setFlipped] = useState(false);
+  const drag = useRef({ id: -1, x: 0, moved: false });
+  const angle = useRef(-6);
+  const speed = useRef(0);
 
   useEffect(() => {
-    if (!words.length) return;
+    const node = rig.current;
+    if (!node) return;
+    const portrait = node;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let last = performance.now();
+    function animate(now: number) {
+      const dt = Math.min(0.032, (now - last) / 1000);
+      last = now;
+      if (drag.current.id === -1) {
+        const rest = -5 + (reduced.matches ? 0 : Math.sin(now / 1550) * 1.6);
+        speed.current += ((rest - angle.current) * 42 - 5 * speed.current) * dt;
+        angle.current = reduced.matches ? rest : angle.current + speed.current * dt;
+      }
+      portrait.style.transform = "rotate(" + angle.current + "deg)";
+      frame = requestAnimationFrame(animate);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) frame = requestAnimationFrame(animate);
+    });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
-    const currentWord = words[i % words.length];
-
-    const timeout = setTimeout(
-      () => {
-        if (!deleting) {
-          if (text !== currentWord) {
-            setText(currentWord.slice(0, text.length + 1));
-          } else {
-            setDeleting(true);
-          }
-        } else {
-          if (text !== "") {
-            setText(currentWord.slice(0, text.length - 1));
-          } else {
-            setDeleting(false);
-            setI((prev) => prev + 1);
-          }
-        }
-      },
-      deleting ? 35 : text === currentWord ? pause : speed,
-    );
-
-    return () => clearTimeout(timeout);
-  }, [text, deleting, i, words, speed, pause]);
-
-  return text;
-}
-
-export function Hero({ profile }: { profile: Profile }) {
-  const cleanRolesArray = useMemo(() => {
-    return typeof profile?.roles === "string"
-      ? profile.roles
-        .split(",")
-        .map((s) => s.replace(/[[\]"]/g, "").trim())
-        .filter(Boolean)
-      : Array.isArray(profile?.roles)
-        ? profile.roles
-          .map((s) => (typeof s === "string" ? s.replace(/[[\]"]/g, "").trim() : s))
-          .filter(Boolean)
-        : [];
-  }, [profile?.roles]);
-
-  const typingWords = useMemo(() => {
-    return cleanRolesArray.length > 0
-      ? cleanRolesArray
-      : profile?.title
-        ? [profile.title]
-        : ["Welcome to my portfolio", "Web Developer"];
-  }, [cleanRolesArray, profile?.title]);
-
-  const typed = useTyping(typingWords);
-
+  const roles = Array.isArray(profile.roles)
+    ? profile.roles
+    : (profile.roles || "").replace(/[\[\]"]/g, "").split(",");
   return (
-    <section id="home" className="portfolio-hero relative min-h-screen overflow-hidden hero-bg pt-32 pb-20">
-      <div className="mx-auto max-w-6xl px-4">
-        {/* Mobile: flex-col wrapper; Desktop: grid */}
-        <div className="flex flex-col gap-6 md:grid md:grid-cols-[1.4fr_1fr] md:items-center md:gap-12 animate-fade-in">
-          {/* �� Mobile top row: heading LEFT + image RIGHT �� */}
-          {/* On desktop this wrapper is removed from the flow by grid */}
-          <div className="flex flex-col gap-4">
-            {/* Top row on mobile */}
-            <div className="flex flex-row justify-between items-start w-full md:block">
-              {/* Heading block */}
-              <div className="space-y-2 flex-1 pr-4">
-                <h1 className="text-4xl font-bold leading-[1.1] tracking-tight md:text-7xl">
-                  Hi, I'm <span className="gradient-text">{profile?.full_name ?? "There"}</span>
-                </h1>
-                {profile?.title && (
-                  <h2 className="text-lg font-medium text-foreground/80 md:text-3xl">
-                    {profile.title}
-                  </h2>
-                )}
-                <p className="text-base text-muted-foreground md:text-2xl">
-                  <span className="text-foreground font-medium typing-caret">
-                    {typed || "\u00A0"}
-                  </span>
-                </p>
-              </div>
-
-              {/* Circle image - visible only on mobile (<md) */}
-              <div className="relative w-32 h-32 shrink-0 md:hidden">
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/40 via-accent/30 to-accent-2/30 blur-3xl" />
-                <div className="glass-strong relative h-full w-full overflow-hidden rounded-full shadow-glow animate-scale-in">
-                  {profile?.avatar_url ? (
-                    <img
-                      src={profile.avatar_url}
-                      alt={`${profile?.full_name ?? "My"} professional headshot avatar`}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-5xl font-bold gradient-text">
-                      {profile?.full_name?.charAt(0) ?? "S"}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Bio + buttons - full width, always below the top row */}
-            <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
-              {profile?.bio ?? ""}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                to="/cv"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-[1.03] active:scale-100"
-              >
-                <FileText className="h-4 w-4" /> View CV
-              </Link>
-              <a
-                href="#projects"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="glass inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
-              >
-                Explore projects <ArrowDown className="h-4 w-4" />
-              </a>
-              <div className="flex items-center gap-2 pl-2">
-                {profile.github_url && (
-                  <SocialIcon href={profile.github_url} label="GitHub Profile">
-                    <Github className="h-4 w-4" />
-                  </SocialIcon>
-                )}
-                {profile.linkedin_url && (
-                  <SocialIcon href={profile.linkedin_url} label="LinkedIn Profile">
-                    <Linkedin className="h-4 w-4" />
-                  </SocialIcon>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Large image - desktop only (md+) */}
-          <div className="relative hidden md:block mx-auto aspect-square w-full max-w-sm">
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/40 via-accent/30 to-accent-2/30 blur-3xl" />
-            <div className="glass-strong relative h-full w-full overflow-hidden rounded-[2rem] shadow-glow animate-scale-in">
-              {profile?.avatar_url ? (
-                <img
-                  src={profile.avatar_url}
-                  alt={`${profile?.full_name ?? "My"} professional headshot avatar`}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center text-7xl font-bold gradient-text">
-                  {profile?.full_name?.charAt(0) ?? "S"}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
+    <div className="portrait-stage">
+      <div className="orbital-art" aria-hidden="true">
+        <i /><i /><i />
       </div>
-    </section>
+      <div className="badge-rig" ref={rig}>
+        <div className="woven-strap" aria-hidden="true" />
+        <button
+          type="button"
+          aria-label="Flip Salman's profile card"
+          aria-pressed={flipped}
+          className="identity-pass"
+          onPointerDown={(event) => {
+            if (!event.isPrimary || event.button !== 0) return;
+            event.currentTarget.setPointerCapture(event.pointerId);
+            drag.current = { id: event.pointerId, x: event.clientX, moved: false };
+            speed.current = 0;
+          }}
+          onPointerMove={(event) => {
+            if (drag.current.id !== event.pointerId) return;
+            const dx = event.clientX - drag.current.x;
+            if (!drag.current.moved && Math.abs(dx) < 4) return;
+            drag.current.moved = true;
+            angle.current = Math.max(-26, Math.min(26, angle.current - dx * 0.2));
+            drag.current.x = event.clientX;
+          }}
+          onLostPointerCapture={() => { drag.current.id = -1; }}
+          onClick={(event) => {
+            if (event.detail === 0 || !drag.current.moved) setFlipped((value) => !value);
+          }}
+        >
+          <span className="pass-inner">
+            <span className="pass-side" aria-hidden={flipped}>
+              <span className="pass-slot" />
+              <span className="pass-photo">
+                {profile.avatar_url ? <img src={profile.avatar_url} alt={profile.full_name} draggable={false} /> : "MS"}
+              </span>
+              <span className="pass-caption">
+                <span><strong>{profile.full_name}</strong><small>{profile.title}</small></span>
+                <span className="barcode" aria-hidden="true" />
+              </span>
+            </span>
+            <span className="pass-side pass-reverse" aria-hidden={!flipped}>
+              <strong>{profile.full_name}</strong>
+              {roles.filter(Boolean).slice(0, 5).map((role, i) => <span key={i}>{role.trim()}</span>)}
+              <small>{profile.email}</small>
+            </span>
+          </span>
+        </button>
+      </div>
+      <span className="drag-hint"><GripHorizontal size={16} /> Drag to swing · Tap to flip</span>
+    </div>
   );
 }
 
-function SocialIcon({
-  href,
-  label,
-  children,
-}: {
-  href: string;
-  label: string;
-  children: React.ReactNode;
-}) {
+export function Hero({ profile }: { profile: Profile }) {
+  const names = (profile.full_name || "Muhammad Salman").toLowerCase().trim().split(/\s+/);
+  const last = names.pop();
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={label}
-      className="group relative glass rounded-xl p-3 transition-transform hover:scale-110"
-    >
-      {children}
-      <span className="pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 rounded-md bg-foreground px-2 py-1 text-[10px] font-medium text-background opacity-0 transition-opacity group-hover:opacity-100">
-        {label}
-      </span>
-    </a>
+    <section id="home" className="studio-hero">
+      <div className="hero-wrap">
+        <div className="hero-copy">
+          <p className="hero-field">Applied AI &amp; full-stack development</p>
+          <h1>{names.join(" ")} <em>{last}</em></h1>
+          <p className="hero-intro">
+            I build machine learning applications, from customer segmentation models to the web interfaces people use to explore their results.
+          </p>
+          <div className="hero-links">
+            <a href="#projects">Explore projects <ArrowDownRight size={19} /></a>
+            <Link to="/cv">View CV <ArrowUpRight size={18} /></Link>
+          </div>
+          <div className="hero-social">
+            {profile.github_url && <a href={profile.github_url} aria-label="GitHub"><Github size={20} /></a>}
+            {profile.linkedin_url && <a href={profile.linkedin_url} aria-label="LinkedIn"><Linkedin size={20} /></a>}
+            {profile.email && <a href={"mailto:" + profile.email} aria-label="Email"><Mail size={20} /></a>}
+            {profile.bio && <details><summary>More about me</summary><p>{profile.bio}</p></details>}
+          </div>
+        </div>
+        <Portrait profile={profile} />
+      </div>
+    </section>
   );
 }
