@@ -63,11 +63,11 @@ export function Hero({ profile }: { profile: Profile }) {
   const typed = useTyping(typingWords);
 
   return (
-    <section id="home" className="relative min-h-screen overflow-hidden hero-bg pt-32 pb-20">
+    <section id="home" className="portfolio-hero relative min-h-screen overflow-hidden hero-bg pt-32 pb-20">
       <div className="mx-auto max-w-6xl px-4">
         {/* Mobile: flex-col wrapper; Desktop: grid */}
         <div className="flex flex-col gap-6 md:grid md:grid-cols-[1.4fr_1fr] md:items-center md:gap-12 animate-fade-in">
-          {/* ── Mobile top row: heading LEFT + image RIGHT ── */}
+          {/* �� Mobile top row: heading LEFT + image RIGHT �� */}
           {/* On desktop this wrapper is removed from the flow by grid */}
           <div className="flex flex-col gap-4">
             {/* Top row on mobile */}
@@ -89,7 +89,7 @@ export function Hero({ profile }: { profile: Profile }) {
                 </p>
               </div>
 
-              {/* Circle image – visible only on mobile (<md) */}
+              {/* Circle image - visible only on mobile (<md) */}
               <div className="relative w-32 h-32 shrink-0 md:hidden">
                 <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/40 via-accent/30 to-accent-2/30 blur-3xl" />
                 <div className="glass-strong relative h-full w-full overflow-hidden rounded-full shadow-glow animate-scale-in">
@@ -109,7 +109,7 @@ export function Hero({ profile }: { profile: Profile }) {
               </div>
             </div>
 
-            {/* Bio + buttons – full width, always below the top row */}
+            {/* Bio + buttons - full width, always below the top row */}
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
               {profile?.bio ?? ""}
             </p>
@@ -146,7 +146,7 @@ export function Hero({ profile }: { profile: Profile }) {
             </div>
           </div>
 
-          {/* Large image – desktop only (md+) */}
+          {/* Large image - desktop only (md+) */}
           <div className="relative hidden md:block mx-auto aspect-square w-full max-w-sm">
             <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/40 via-accent/30 to-accent-2/30 blur-3xl" />
             <div className="glass-strong relative h-full w-full overflow-hidden rounded-[2rem] shadow-glow animate-scale-in">

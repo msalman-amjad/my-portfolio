@@ -10,6 +10,7 @@ import {
   LanguagesSection,
   WorkExperienceSection,
 } from "@/components/portfolio/Sections";
+import { PortfolioAssistant } from "@/components/portfolio/PortfolioAssistant";
 import { Footer } from "@/components/portfolio/Footer";
 import {
   fetchAcademics,
@@ -58,17 +59,18 @@ function Index() {
   const { data: projects } = useSuspenseQuery({ queryKey: ["projects"], queryFn: fetchProjects });
 
   return (
-    <div className="min-h-screen">
+    <div className="portfolio-page min-h-screen">
       <Header />
       <main>
         <Hero profile={profile} />
-        <EducationSection items={academics} />
+        <ProjectsSection projects={projects} />
         <SkillsSection skills={skills} />
         <WorkExperienceSection items={work} />
-        <ProjectsSection projects={projects} />
+        <EducationSection items={academics} />
         <LanguagesSection languages={profile.languages ?? []} />
       </main>
       <Footer profile={profile} />
+      <PortfolioAssistant />
     </div>
   );
 }
