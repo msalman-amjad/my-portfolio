@@ -104,7 +104,7 @@ function CVPage() {
                       href={p.linkedin_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="hover:underline text-blue-700 break-all"
+                      className="hover:underline text-emerald-800 break-all"
                     >
                       {p.linkedin_url}
                     </a>
