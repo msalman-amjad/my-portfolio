@@ -156,7 +156,7 @@ export const SkillsSection = memo(function SkillsSection({ skills }: { skills: S
   const reveal = useSectionReveal();
   if (!skills || skills.length === 0) return null;
   return (
-    <section ref={reveal} id="skills" className="py-24 studio-skills scroll-section">
+    <section ref={reveal} id="skills" className="py-24 studio-skills-section scroll-section">
       <div className="mx-auto max-w-5xl px-4">
         <SectionHeader
           kicker="Toolbox"
@@ -170,7 +170,7 @@ export const SkillsSection = memo(function SkillsSection({ skills }: { skills: S
               className="studio-skill"
             >
               <Sparkles className="h-3.5 w-3.5 opacity-70" />
-              {s.name}
+              <span className="min-w-0">{s.name}</span>
             </span>
           ))}
         </div>

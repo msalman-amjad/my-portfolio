@@ -120,6 +120,47 @@ function CVPage() {
             </p>
           </header>
 
+          {/* Academics (Education) */}
+          {academics && academics.length > 0 && (
+            <section className="mb-4 print:break-inside-avoid">
+              <h3 className="text-lg font-bold text-neutral-900 uppercase tracking-wider mb-2 border-b border-neutral-200 pb-1">
+                Education
+              </h3>
+              <div className="space-y-3">
+                {academics.map((acad) => (
+                  <div
+                    key={acad?.id}
+                    className="flex flex-row justify-between gap-4 print:break-inside-avoid"
+                  >
+                    <div className="flex-1 min-w-0">
+                      <h4 className="text-base font-bold text-neutral-800 break-words">
+                        {acad?.degree ?? ""}
+                      </h4>
+                      <p className="text-sm text-neutral-600 break-words">
+                        {acad?.institution ?? ""}
+                      </p>
+                      {acad?.cgpa && (
+                        <p className="text-sm font-medium text-neutral-700 mt-0.5">
+                          {acad?.score_type === "Grade" ? "Grade" : "CGPA"}: {acad.cgpa}
+                        </p>
+                      )}
+                      {acad?.achievements && (
+                        <p className="text-sm text-neutral-500 mt-0.5 break-words">
+                          {acad.achievements}
+                        </p>
+                      )}
+                    </div>
+                    <div className="text-sm font-medium text-neutral-500 whitespace-normal break-words shrink-0 text-right max-w-[40%]">
+                      {acad?.is_ongoing
+                        ? `${acad?.start_date ?? ""} - Present (Expected: ${acad?.end_date ?? ""})`
+                        : `${acad?.start_date ?? ""} - ${acad?.end_date ?? ""}`}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Skills */}
           {skills && skills.length > 0 && (
             <section className="mb-4 print:break-inside-avoid">
@@ -209,46 +250,7 @@ function CVPage() {
             </section>
           )}
 
-          {/* Academics (Education) */}
-          {academics && academics.length > 0 && (
-            <section className="mb-4 print:break-inside-avoid">
-              <h3 className="text-lg font-bold text-neutral-900 uppercase tracking-wider mb-2 border-b border-neutral-200 pb-1">
-                Education
-              </h3>
-              <div className="space-y-3">
-                {academics.map((acad) => (
-                  <div
-                    key={acad?.id}
-                    className="flex flex-row justify-between gap-4 print:break-inside-avoid"
-                  >
-                    <div className="flex-1 min-w-0">
-                      <h4 className="text-base font-bold text-neutral-800 break-words">
-                        {acad?.degree ?? ""}
-                      </h4>
-                      <p className="text-sm text-neutral-600 break-words">
-                        {acad?.institution ?? ""}
-                      </p>
-                      {acad?.cgpa && (
-                        <p className="text-sm font-medium text-neutral-700 mt-0.5">
-                          {acad?.score_type === "Grade" ? "Grade" : "CGPA"}: {acad.cgpa}
-                        </p>
-                      )}
-                      {acad?.achievements && (
-                        <p className="text-sm text-neutral-500 mt-0.5 break-words">
-                          {acad.achievements}
-                        </p>
-                      )}
-                    </div>
-                    <div className="text-sm font-medium text-neutral-500 whitespace-normal break-words shrink-0 text-right max-w-[40%]">
-                      {acad?.is_ongoing
-                        ? `${acad?.start_date ?? ""} - Present (Expected: ${acad?.end_date ?? ""})`
-                        : `${acad?.start_date ?? ""} - ${acad?.end_date ?? ""}`}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
+
 
         </div>
       </div>
