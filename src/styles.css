@@ -242,3 +242,56 @@
     color: black !important;
   }
 }
+
+/* Shared depth and lighting for the public portfolio. */
+.portfolio-page,
+.cv-viewer {
+  background:
+    radial-gradient(ellipse at 12% 0%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 34rem),
+    radial-gradient(ellipse at 93% 16%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 38rem),
+    var(--background);
+}
+
+.portfolio-hero {
+  isolation: isolate;
+}
+
+.portfolio-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--primary) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--primary) 14%, transparent) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  mask-image: radial-gradient(ellipse at 72% 36%, black, transparent 68%);
+}
+
+.portfolio-page .card-hover,
+.cv-toolbar {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 12%, transparent),
+    0 14px 36px -22px color-mix(in oklab, var(--foreground) 55%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portfolio-page .card-hover:hover {
+    transform: perspective(1000px) translateY(-5px) rotateX(1.5deg);
+  }
+}
+
+.cv-paper {
+  box-shadow: 0 24px 60px -26px rgb(0 0 0 / 45%), 0 0 0 1px rgb(0 0 0 / 8%);
+}
+
+@media print {
+  .cv-viewer {
+    background: white;
+  }
+
+  .cv-paper {
+    box-shadow: none;
+  }
+}
