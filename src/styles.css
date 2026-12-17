@@ -508,3 +508,44 @@
 .assistant-answer:not(:empty) { padding: .75rem; border: 1px solid #76a88a50; border-radius: .65rem; }
 
 .cv-toolbar { background: var(--card); border-color: var(--border); }
+
+@media screen and (max-width: 767px) {
+  .portfolio-page { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); }
+  .hero-wrap {
+    grid-template-columns: minmax(0,1fr);
+    min-height: 0;
+    padding: 6.25rem 1.2rem 1.75rem;
+    gap: 1.85rem;
+  }
+  .hero-copy h1 {
+    max-width: none;
+    font-size: clamp(2.5rem, 12vw, 5rem);
+    line-height: .95;
+    margin-bottom: 1rem;
+  }
+  .hero-field { letter-spacing: .1em; }
+  .hero-links { gap: .5rem; margin-top: 1.15rem; }
+  .hero-links a { padding: .68rem .75rem; font-size: .875rem; }
+  .hero-social { margin-top: .85rem; }
+  .portrait-stage { height: 21rem; }
+  .identity-pass { width: min(12rem, 55vw); }
+  .woven-strap { height: 5rem; }
+  .woven-strap::after { top: 2.9rem; }
+  .portfolio-page main > section:not(.studio-hero) { padding-block: 3.25rem; }
+  .studio-section-title { margin-bottom: 1.65rem; }
+  .studio-project { grid-template-columns: minmax(0,1fr); }
+  .studio-project > div:last-child { padding: 1rem; }
+  .studio-assistant { bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 2rem); }
+  .assistant-dialog { width: calc(100% - 1.5rem); max-height: min(81dvh, 35rem); padding: 1rem; gap: .7rem; }
+  .assistant-form textarea { font-size: 1rem; }
+  .cv-viewer { padding: 1rem .65rem; }
+  .cv-toolbar { gap: .55rem; padding: .6rem; margin-bottom: .75rem; }
+  .cv-toolbar :is(a,button) { font-size: .8rem; }
+  .cv-paper { padding: 1.1rem .85rem; overflow-wrap: break-word; }
+  .cv-paper h1 { font-size: clamp(1.55rem, 7vw, 2rem); line-height: 1.13; }
+  .cv-paper section > div > div { min-width: 0; }
+}
+@media screen and (max-width: 360px) {
+  .hero-wrap { padding-inline: .85rem; }
+  .assistant-form { grid-template-columns: 1fr; }
+}
