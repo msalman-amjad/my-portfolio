@@ -35,6 +35,31 @@ export function isGeneralInstruction(question: string) {
   return /^(?:\s*(?:please|can you|could you|i want you to|tell me)\s+)*\s*(?:(?:how (?:do|can|should|would) (?:i|we)|how to)\s+(?:make|brew|cook)\b(?!.*\bsalman\b)|(?:make|brew|cook)\s+(?:me\s+)?(?:some\s+|a\s+)?tea\b)/i.test(question);
 }
 
+function formatAnswer(records: Awaited<ReturnType<typeof loadFacts>>, question: string) {
+  if (!records.length) return "";
+  if (!records.every(({ id }) => id.startsWith("project-"))) {
+    return records.map(({ text }) => text).join("\n\n");
+  }
+
+  const projects = records.map(({ text }) => {
+    const [title, ...description] = text.split("\n");
+    return { title, description: description.join("\n").trim() };
+  });
+  if (projects.length === 1) {
+    const [project] = projects;
+    return [`${project.title} is one of Salman's projects.`, project.description].filter(Boolean).join(" ");
+  }
+
+  const ai = /\b(ai|ml|machine learning|artificial intelligence)\b/i.test(question);
+  const opening = ai
+    ? "Salman has built several applied AI projects. Here’s what each one helps people do."
+    : "Here are a few projects Salman has built and the problems they solve.";
+  const transitions = ["One example is", "He also built", "Another project is", "He also worked on"];
+  return [opening, ...projects.map(({ title, description }, index) =>
+    [`${transitions[index] ?? "Another example is"} ${title}.`, description].filter(Boolean).join(" "),
+  )].join("\n\n");
+}
+
 function answerFromFacts(question: string, facts: Awaited<ReturnType<typeof loadFacts>>) {
   const query = question.toLowerCase().trim().replace(/[?.!]+$/, "");
   const namedProject = facts.find(({ id, text }) => {
@@ -51,7 +76,10 @@ function answerFromFacts(question: string, facts: Awaited<ReturnType<typeof load
     /^(where does salman study|what is salman's education|education)$/.test(query) ? "education-" :
     /^(what is salman's work experience|where has salman worked|work experience)$/.test(query) ? "work-" :
     (projectTopic || query === "projects") ? "project-" : "";
-  const answer = namedProject?.text ?? (group ? facts.filter(({ id, ai }) => id.startsWith(group) && (group !== "project-" || !wantsAi || ai)).slice(0, 3).map(({ text }) => text).join("\n\n") : "");
+  const matched = namedProject ? [namedProject] : group
+    ? facts.filter(({ id, ai }) => id.startsWith(group) && (group !== "project-" || !wantsAi || ai)).slice(0, 3)
+    : [];
+  const answer = formatAnswer(matched, question);
   return { status: 200, body: { answer: answer || outOfScope, source: answer ? "portfolio" : "scope" } };
 }
 
@@ -98,11 +126,12 @@ export async function answerPortfolioQuestion(question: string) {
     }
     const selected = selection.safeParse(JSON.parse(content));
     if (!selected.success) return answerFromFacts(question, facts);
-    const records = new Map(facts.map(({ id, text }) => [id, text]));
-    const answer = Array.from(new Set(selected.data.ids))
-      .map((id) => records.get(id))
-      .filter(Boolean)
-      .join("\n\n");
+    const records = new Map(facts.map((fact) => [fact.id, fact]));
+    const matched = Array.from(new Set(selected.data.ids)).flatMap((id) => {
+      const fact = records.get(id);
+      return fact ? [fact] : [];
+    });
+    const answer = formatAnswer(matched, question);
     return answer ? { status: 200, body: { answer, source: "groq" } } : answerFromFacts(question, facts);
   } catch (error) {
     console.warn("Portfolio assistant request failed", { errorType: error instanceof Error ? error.name : "Unknown" });
