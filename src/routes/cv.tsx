@@ -4,7 +4,7 @@ import {
   fetchAcademics,
   fetchProfile,
   fetchProjects,
-  fetchSkills,
+  defaultCvSummary,
   fetchWorkExperience,
 } from "@/lib/portfolio";
 import { Loader2, Printer, ArrowLeft } from "lucide-react";
@@ -20,27 +20,19 @@ export const Route = createFileRoute("/cv")({
       queryClient.ensureQueryData({ queryKey: ["profile"], queryFn: fetchProfile }),
       queryClient.ensureQueryData({ queryKey: ["academics"], queryFn: fetchAcademics }),
       queryClient.ensureQueryData({ queryKey: ["work"], queryFn: fetchWorkExperience }),
-      queryClient.ensureQueryData({ queryKey: ["skills"], queryFn: fetchSkills }),
       queryClient.ensureQueryData({ queryKey: ["projects"], queryFn: fetchProjects }),
     ]);
   },
   component: CVPage,
 });
 
-const parseSkillName = (name: string) => {
-  const trimmed = name.trim();
-  if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
-    try {
-      const parsed = JSON.parse(trimmed);
-      if (Array.isArray(parsed)) {
-        return parsed.join(", ");
-      }
-    } catch {
-      // ignore JSON parse error
-    }
-  }
-  return name;
-};
+const technicalSkills = [
+  ["Programming Languages", "C++, Python, JavaScript, SQL"],
+  ["Web Development", "React, Next.js, MERN Stack, Tailwind CSS, FastAPI, Payload CMS"],
+  ["Machine Learning Libraries", "NumPy, pandas, scikit-learn, Matplotlib"],
+  ["Databases and Deployment", "PostgreSQL, SQL Server, Supabase, Vercel, Render"],
+  ["Core Skills", "Data Structures and Algorithms, Object-Oriented Programming (OOP), Software Architecture, Requirements Engineering"],
+];
 
 function CVPage() {
   const { data: profile } = useSuspenseQuery({ queryKey: ["profile"], queryFn: fetchProfile });
@@ -49,7 +41,6 @@ function CVPage() {
     queryFn: fetchAcademics,
   });
   const { data: work } = useSuspenseQuery({ queryKey: ["work"], queryFn: fetchWorkExperience });
-  const { data: skills } = useSuspenseQuery({ queryKey: ["skills"], queryFn: fetchSkills });
   const { data: projects } = useSuspenseQuery({ queryKey: ["projects"], queryFn: fetchProjects });
 
   // Featured-only filtered arrays
@@ -112,12 +103,7 @@ function CVPage() {
                 </div>
               </div>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-neutral-700">
-              Software Engineering student at COMSATS Lahore who builds and deploys machine learning
-              applications. Built customer segmentation and churn prediction projects using Python,
-              pandas, scikit-learn, FastAPI, and React. Brings full-stack development experience from
-              internship and freelance projects.
-            </p>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-700">{p.cv_summary || defaultCvSummary}</p>
           </header>
 
           {/* Academics (Education) */}
@@ -162,27 +148,16 @@ function CVPage() {
           )}
 
           {/* Skills */}
-          {skills && skills.length > 0 && (
-            <section className="mb-4 print:break-inside-avoid">
-              <h3 className="text-lg font-bold text-neutral-900 uppercase tracking-wider mb-2 border-b border-neutral-200 pb-1">
-                Technical Skills
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {skills.map((skill) => {
-                  const displayName = skill?.name ? parseSkillName(skill.name) : "";
-                  if (!displayName) return null;
-                  return (
-                    <span
-                      key={skill?.id}
-                      className="text-sm bg-neutral-100 text-neutral-800 px-3 py-1 rounded-md border border-neutral-200"
-                    >
-                      {displayName}
-                    </span>
-                  );
-                })}
-              </div>
-            </section>
-          )}
+          <section className="mb-4 print:break-inside-avoid">
+            <h3 className="mb-2 border-b border-neutral-200 pb-1 text-lg font-bold uppercase tracking-wider text-neutral-900">
+              Technical Skills
+            </h3>
+            <ul className="space-y-1 text-sm text-neutral-800">
+              {technicalSkills.map(([category, items]) => (
+                <li key={category}><strong>{category}:</strong> {items}</li>
+              ))}
+            </ul>
+          </section>
 
           {/* Projects - only featured entries */}
           {featuredProjects.length > 0 && (

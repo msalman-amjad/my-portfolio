@@ -17,6 +17,8 @@ import {
 import { z } from "zod";
 import {
   fetchProfile,
+  decodeProfileCopy,
+  encodeProfileCopy,
   fetchAcademics,
   fetchWorkExperience,
   fetchSkills,
@@ -89,6 +91,8 @@ export function ProfileForm() {
         full_name: data.full_name || "",
         title: data.title || "",
         bio: data.bio || "",
+        hero_intro: data.hero_intro,
+        cv_summary: data.cv_summary,
         rolesText: rolesText || "",
         email: data.email || "",
         phone: data.phone || "",
@@ -130,7 +134,7 @@ export function ProfileForm() {
       const updatePayload = {
         full_name: form.full_name || "",
         title: form.title || "",
-        bio: form.bio || "",
+        bio: encodeProfileCopy(form),
         roles: rolesArray,
         email: form.email || null,
         phone: form.phone || null,
@@ -166,7 +170,7 @@ export function ProfileForm() {
           id: freshData.id,
           full_name: freshData.full_name || "",
           title: freshData.title || "",
-          bio: freshData.bio || "",
+          ...decodeProfileCopy(freshData.bio),
           rolesText: rolesText || "",
           email: freshData.email || "",
           phone: freshData.phone || "",
@@ -201,7 +205,13 @@ export function ProfileForm() {
         <Field label="Headline / title">
           <Input value={form.title || ""} onChange={(v) => setForm((f) => ({ ...f, title: v }))} />
         </Field>
-        <Field label="Bio" full>
+        <Field label="Homepage introduction" full>
+          <Textarea value={form.hero_intro || ""} onChange={(v) => setForm((f) => ({ ...f, hero_intro: v.slice(0, 250) }))} />
+        </Field>
+        <Field label="CV summary" full>
+          <Textarea value={form.cv_summary || ""} onChange={(v) => setForm((f) => ({ ...f, cv_summary: v.slice(0, 650) }))} />
+        </Field>
+        <Field label="More about me" full>
           <Textarea value={form.bio || ""} onChange={(v) => setForm((f) => ({ ...f, bio: v }))} />
         </Field>
         <Field label="Typing roles (comma separated)" full>

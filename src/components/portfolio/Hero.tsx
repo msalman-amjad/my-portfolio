@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Github, GripHorizontal, Linkedin, Mail } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import type { Profile } from "@/lib/portfolio";
+import { defaultHeroIntro, type Profile } from "@/lib/portfolio";
 
 function Portrait({ profile }: { profile: Profile }) {
   const usesStudioPortrait = profile.avatar_url === "https://fpkwtudvgiwcojuykkmm.supabase.co/storage/v1/object/public/portfolio-media/clmx2z1vgdh.jpeg";
@@ -109,7 +109,7 @@ export function Hero({ profile }: { profile: Profile }) {
           <p className="hero-field">Applied AI &amp; full-stack development</p>
           <h1>{names.join(" ")} <em>{last}</em></h1>
           <p className="hero-intro">
-            I build machine learning applications, from customer segmentation models to the web interfaces people use to explore their results.
+            {profile.hero_intro || defaultHeroIntro}
           </p>
           <div className="hero-links">
             <a href="#projects">Explore projects <ArrowDownRight size={19} /></a>

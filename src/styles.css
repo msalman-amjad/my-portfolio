@@ -549,3 +549,14 @@
   .hero-wrap { padding-inline: .85rem; }
   .assistant-form { grid-template-columns: 1fr; }
 }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .studio-skills .studio-skill, .studio-education ol > li > div:first-child > div {
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .studio-skills .studio-skill:hover, .studio-education ol > li > div:first-child > div:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 25px color-mix(in srgb, var(--primary) 18%, transparent);
+  }
+}

@@ -5,6 +5,8 @@ export type Profile = {
   full_name: string;
   title: string;
   bio: string;
+  hero_intro?: string;
+  cv_summary?: string;
   roles: string | string[];
   email: string | null;
   phone: string | null;
@@ -15,6 +17,34 @@ export type Profile = {
   avatar_url: string | null;
   languages: { name: string; proficiency: string; percentage: number }[] | null;
 };
+
+export const defaultHeroIntro = "I build and deploy machine learning applications, including tools for customer segmentation and churn prediction.";
+export const defaultCvSummary = "Software Engineering student at COMSATS Lahore with hands-on experience in machine learning and full-stack development. Built and deployed customer segmentation and churn prediction applications using Python, pandas, scikit-learn, FastAPI, and React. Developed web applications through internship and freelance projects.";
+
+const profileCopyPrefix = "portfolio-copy:v1\n";
+
+export function decodeProfileCopy(raw: string | null | undefined) {
+  const bio = raw ?? "";
+  if (bio.startsWith(profileCopyPrefix)) {
+    try {
+      const copy = JSON.parse(bio.slice(profileCopyPrefix.length));
+      if (typeof copy.bio === "string" && typeof copy.hero_intro === "string" && typeof copy.cv_summary === "string") {
+        return { bio: copy.bio as string, hero_intro: copy.hero_intro as string, cv_summary: copy.cv_summary as string };
+      }
+    } catch {
+      // Plain-text bios from existing profiles are still supported.
+    }
+  }
+  return { bio, hero_intro: defaultHeroIntro, cv_summary: defaultCvSummary };
+}
+
+export function encodeProfileCopy(profile: Partial<Profile>) {
+  return profileCopyPrefix + JSON.stringify({
+    bio: profile.bio ?? "",
+    hero_intro: profile.hero_intro?.trim() || defaultHeroIntro,
+    cv_summary: profile.cv_summary?.trim() || defaultCvSummary,
+  });
+}
 
 export type Academic = {
   id: string;
@@ -82,7 +112,8 @@ export async function fetchProfile(): Promise<Profile> {
       .limit(1)
       .single();
     if (error) throw error;
-    return data as unknown as Profile;
+    const profile = data as unknown as Profile;
+    return { ...profile, ...decodeProfileCopy(profile.bio) };
   } catch (err: any) {
     return {
       full_name: `ERR: ${err.message || err}`,
