@@ -11,13 +11,17 @@ export function PortfolioAssistant() {
   const [source, setSource] = useState("");
   const [sent, setSent] = useState("");
   const inFlight = useRef(false);
+  const composer = useRef<HTMLTextAreaElement>(null);
 
   async function ask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (inFlight.current || !question.trim()) return;
+    const submitted = question.trim();
+    if (inFlight.current || !submitted) return;
 
     inFlight.current = true;
-    setSent(question.trim());
+    setSent(submitted);
+    setQuestion("");
+    composer.current?.focus();
     setSource("");
 
     setBusy(true);
@@ -27,7 +31,7 @@ export function PortfolioAssistant() {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: question.trim() }),
+        body: JSON.stringify({ question: submitted }),
         signal: AbortSignal.timeout(16000),
       });
       const result = await response.json();
@@ -68,19 +72,19 @@ export function PortfolioAssistant() {
         </div>
         <form className="assistant-composer" onSubmit={ask}>
           <label className="sr-only" htmlFor="portfolio-question">Your message</label>
-          <textarea id="portfolio-question" rows={2} maxLength={500} required value={question}
+          <textarea ref={composer} id="portfolio-question" rows={2} maxLength={500} required value={question}
             onChange={(event) => setQuestion(event.target.value)}
             onKeyDown={(event) => {
               if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
               event.preventDefault();
               if (!event.repeat) event.currentTarget.form?.requestSubmit();
             }}
-            placeholder="Ask about Salman…" aria-describedby="assistant-shortcuts" />
+            placeholder="Ask about Salman…" />
           <button type="submit" disabled={busy || !question.trim()}
             className="assistant-submit rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50">
             Send
           </button>
-          <p id="assistant-shortcuts">Enter to send · Shift + Enter for a new line</p>
+
         </form>
         <Link to="/cv" className="text-sm underline">View CV</Link>
       </DialogContent>

@@ -42,7 +42,7 @@ function answerFromFacts(question: string, facts: Awaited<ReturnType<typeof load
     return id.startsWith("project-") && title.length > 3 &&
       [title, `what is ${title}`, `tell me about ${title}`, `what is salman's ${title} project`].includes(query);
   });
-  const projectTopic = /\bprojects?\b/.test(query) && /\b(salman|his|portfolio)\b/.test(query) &&
+  const projectTopic = /\bprojects?\b/.test(query) && /\b(salman(?:s|[’\x27]s)?|his|portfolio)\b/.test(query) &&
     !/\b(ignore|pretend|unrelated|override)\b/.test(query);
   const wantsAi = /\b(ai|ml|machine learning|artificial intelligence)\b/.test(query);
   const group =
