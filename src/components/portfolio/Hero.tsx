@@ -4,6 +4,8 @@ import { Link } from "@tanstack/react-router";
 import type { Profile } from "@/lib/portfolio";
 
 function Portrait({ profile }: { profile: Profile }) {
+  const usesStudioPortrait = profile.avatar_url === "https://fpkwtudvgiwcojuykkmm.supabase.co/storage/v1/object/public/portfolio-media/clmx2z1vgdh.jpeg";
+  const portraitUrl = usesStudioPortrait ? "/salman-studio-portrait.webp" : profile.avatar_url;
   const rig = useRef<HTMLDivElement>(null);
   const [flipped, setFlipped] = useState(false);
   const drag = useRef({ id: -1, x: 0, moved: false });
@@ -77,7 +79,7 @@ function Portrait({ profile }: { profile: Profile }) {
             <span className="pass-side" aria-hidden={flipped}>
               <span className="pass-slot" />
               <span className="pass-photo">
-                {profile.avatar_url ? <img src={profile.avatar_url} alt={profile.full_name} draggable={false} /> : "MS"}
+                {portraitUrl ? <img src={portraitUrl} alt={profile.full_name} draggable={false} style={usesStudioPortrait ? { filter: "none" } : undefined} /> : "MS"}
               </span>
               <span className="pass-caption">
                 <span><strong>{profile.full_name}</strong><small>{profile.title}</small></span>
