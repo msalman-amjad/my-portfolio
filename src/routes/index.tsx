@@ -60,7 +60,7 @@ function Index() {
 
   return (
     <div className="portfolio-page min-h-screen">
-      <Header />
+      <Header copy={profile.homepage_labels} />
       <main>
         <Hero profile={profile} />
         <EducationSection items={academics} />
@@ -70,7 +70,7 @@ function Index() {
         <LanguagesSection languages={profile.languages ?? []} />
       </main>
       <Footer profile={profile} />
-      <PortfolioAssistant />
+      <PortfolioAssistant copy={profile.homepage_labels} />
     </div>
   );
 }

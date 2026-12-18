@@ -1,9 +1,11 @@
+import { defaultHomepageLabels, type HomepageLabels } from "@/lib/portfolio";
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
-export function PortfolioAssistant() {
+export function PortfolioAssistant({ copy }: { copy?: Partial<HomepageLabels> }) {
+  const labels = { ...defaultHomepageLabels, ...copy };
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
@@ -52,11 +54,11 @@ export function PortfolioAssistant() {
   return (
     <Dialog>
       <DialogTrigger className="studio-assistant fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg sm:right-6 sm:bottom-6">
-        <MessageCircle className="h-4 w-4" aria-hidden="true" /> Ask about Salman
+        <MessageCircle className="h-4 w-4" aria-hidden="true" /> {labels.assistantButton}
       </DialogTrigger>
       <DialogContent className="assistant-dialog">
         <DialogHeader>
-          <DialogTitle>Ask about Salman</DialogTitle>
+          <DialogTitle>{labels.assistantButton}</DialogTitle>
           <DialogDescription>
             Ask about Salman’s projects, skills, education, or work experience.
           </DialogDescription>
@@ -86,7 +88,7 @@ export function PortfolioAssistant() {
           </button>
 
         </form>
-        <Link to="/cv" className="text-sm underline">View CV</Link>
+        <Link to="/cv" className="text-sm underline">{labels.cvButton}</Link>
       </DialogContent>
     </Dialog>
   );

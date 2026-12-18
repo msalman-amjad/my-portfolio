@@ -1,3 +1,4 @@
+import { defaultHomepageLabels, type HomepageLabels } from "@/lib/portfolio";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, Moon, Sun, X, Lock } from "lucide-react";
@@ -6,15 +7,16 @@ import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 
 const NAV = [
-  { id: "home", label: "Home" },
-  { id: "education", label: "Education" },
-  { id: "skills", label: "Skills" },
-  { id: "work", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
+  { id: "home", label: "navHome" as const },
+  { id: "education", label: "navEducation" as const },
+  { id: "skills", label: "navSkills" as const },
+  { id: "work", label: "navExperience" as const },
+  { id: "projects", label: "navProjects" as const },
+  { id: "contact", label: "navContact" as const },
 ];
 
-export function Header() {
+export function Header({ copy }: { copy?: Partial<HomepageLabels> }) {
+  const labels = { ...defaultHomepageLabels, ...copy };
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -62,7 +64,7 @@ export function Header() {
             onClick={() => scrollTo("home")}
             className="text-lg font-bold tracking-tight gradient-text"
           >
-            MS<span aria-hidden="true">.</span>
+            {labels.brand}
           </button>
 
           <nav className="hidden md:flex items-center gap-1">
@@ -76,7 +78,7 @@ export function Header() {
                 }}
                 className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
-                {n.label}
+                {labels[n.label]}
               </a>
             ))}
           </nav>
@@ -123,7 +125,7 @@ export function Header() {
                 }}
                 className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium hover:bg-secondary"
               >
-                {n.label}
+                {labels[n.label]}
               </a>
             ))}
             {/* Mobile admin link — authenticated only */}

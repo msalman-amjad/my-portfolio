@@ -7,6 +7,7 @@ export type Profile = {
   bio: string;
   hero_intro?: string;
   cv_summary?: string;
+  homepage_labels?: Partial<HomepageLabels>;
   roles: string | string[];
   email: string | null;
   phone: string | null;
@@ -21,6 +22,35 @@ export type Profile = {
 export const defaultHeroIntro = "I build and deploy machine learning applications, including tools for customer segmentation and churn prediction.";
 export const defaultCvSummary = "Software Engineering student at COMSATS Lahore with hands-on experience in machine learning and full-stack development. Built and deployed customer segmentation and churn prediction applications using Python, pandas, scikit-learn, FastAPI, and React. Developed web applications through internship and freelance projects.";
 
+export const defaultHomepageLabels = {
+  "brand": "MS.",
+  "navHome": "Home",
+  "navEducation": "Education",
+  "navSkills": "Skills",
+  "navExperience": "Experience",
+  "navProjects": "Projects",
+  "navContact": "Contact",
+  "heroTagline": "Applied AI & full-stack development",
+  "projectsButton": "Explore projects",
+  "cvButton": "View CV",
+  "aboutButton": "More about me",
+  "portraitHint": "Drag to swing · Tap to flip",
+  "assistantButton": "Ask about Salman"
+};
+
+export type HomepageLabels = typeof defaultHomepageLabels;
+
+function parseHomepageLabels(value: unknown): HomepageLabels {
+  const labels = { ...defaultHomepageLabels };
+  if (!value || typeof value !== "object") return labels;
+  const saved = value as Record<string, unknown>;
+  for (const key of Object.keys(labels) as (keyof HomepageLabels)[]) {
+    const label = saved[key];
+    if (typeof label === "string" && label.trim()) labels[key] = label.trim().slice(0, 100);
+  }
+  return labels;
+}
+
 const profileCopyPrefix = "portfolio-copy:v1\n";
 
 export function decodeProfileCopy(raw: string | null | undefined) {
@@ -29,13 +59,13 @@ export function decodeProfileCopy(raw: string | null | undefined) {
     try {
       const copy = JSON.parse(bio.slice(profileCopyPrefix.length));
       if (typeof copy.bio === "string" && typeof copy.hero_intro === "string" && typeof copy.cv_summary === "string") {
-        return { bio: copy.bio as string, hero_intro: copy.hero_intro as string, cv_summary: copy.cv_summary as string };
+        return { bio: copy.bio as string, hero_intro: copy.hero_intro as string, cv_summary: copy.cv_summary as string, homepage_labels: parseHomepageLabels(copy.homepage_labels) };
       }
     } catch {
       // Plain-text bios from existing profiles are still supported.
     }
   }
-  return { bio, hero_intro: defaultHeroIntro, cv_summary: defaultCvSummary };
+  return { bio, hero_intro: defaultHeroIntro, cv_summary: defaultCvSummary, homepage_labels: parseHomepageLabels(undefined) };
 }
 
 export function encodeProfileCopy(profile: Partial<Profile>) {
@@ -43,6 +73,7 @@ export function encodeProfileCopy(profile: Partial<Profile>) {
     bio: profile.bio ?? "",
     hero_intro: profile.hero_intro?.trim() || defaultHeroIntro,
     cv_summary: profile.cv_summary?.trim() || defaultCvSummary,
+    homepage_labels: parseHomepageLabels(profile.homepage_labels),
   });
 }
 

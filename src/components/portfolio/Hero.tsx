@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Github, GripHorizontal, Linkedin, Mail } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { defaultHeroIntro, type Profile } from "@/lib/portfolio";
+import { defaultHeroIntro, defaultHomepageLabels, type Profile } from "@/lib/portfolio";
 
 function Portrait({ profile }: { profile: Profile }) {
   const usesStudioPortrait = profile.avatar_url === "https://fpkwtudvgiwcojuykkmm.supabase.co/storage/v1/object/public/portfolio-media/clmx2z1vgdh.jpeg";
@@ -79,7 +79,7 @@ function Portrait({ profile }: { profile: Profile }) {
             <span className="pass-side" aria-hidden={flipped}>
               <span className="pass-slot" />
               <span className="pass-photo">
-                {portraitUrl ? <img src={portraitUrl} alt={profile.full_name} draggable={false} style={usesStudioPortrait ? { filter: "none" } : undefined} /> : "MS"}
+                {portraitUrl ? <img src={portraitUrl} alt={profile.full_name} draggable={false} style={usesStudioPortrait ? { filter: "none" } : undefined} /> : (profile.homepage_labels?.brand || "MS")}
               </span>
               <span className="pass-caption">
                 <span><strong>{profile.full_name}</strong><small>{profile.title}</small></span>
@@ -94,32 +94,33 @@ function Portrait({ profile }: { profile: Profile }) {
           </span>
         </button>
       </div>
-      <span className="drag-hint"><GripHorizontal size={16} /> Drag to swing · Tap to flip</span>
+      <span className="drag-hint"><GripHorizontal size={16} /> {profile.homepage_labels?.portraitHint || defaultHomepageLabels.portraitHint}</span>
     </div>
   );
 }
 
 export function Hero({ profile }: { profile: Profile }) {
+  const labels = { ...defaultHomepageLabels, ...profile.homepage_labels };
   const names = (profile.full_name || "Muhammad Salman").toLowerCase().trim().split(/\s+/);
   const last = names.pop();
   return (
     <section id="home" className="studio-hero">
       <div className="hero-wrap">
         <div className="hero-copy">
-          <p className="hero-field">Applied AI &amp; full-stack development</p>
+          <p className="hero-field">{labels.heroTagline}</p>
           <h1>{names.join(" ")} <em>{last}</em></h1>
           <p className="hero-intro">
             {profile.hero_intro || defaultHeroIntro}
           </p>
           <div className="hero-links">
-            <a href="#projects">Explore projects <ArrowDownRight size={19} /></a>
-            <Link to="/cv">View CV <ArrowUpRight size={18} /></Link>
+            <a href="#projects">{labels.projectsButton} <ArrowDownRight size={19} /></a>
+            <Link to="/cv">{labels.cvButton} <ArrowUpRight size={18} /></Link>
           </div>
           <div className="hero-social">
             {profile.github_url && <a href={profile.github_url} aria-label="GitHub"><Github size={20} /></a>}
             {profile.linkedin_url && <a href={profile.linkedin_url} aria-label="LinkedIn"><Linkedin size={20} /></a>}
             {profile.email && <a href={"mailto:" + profile.email} aria-label="Email"><Mail size={20} /></a>}
-            {profile.bio && <details><summary>More about me</summary><p>{profile.bio}</p></details>}
+            {profile.bio && <details><summary>{labels.aboutButton}</summary><p>{profile.bio}</p></details>}
           </div>
         </div>
         <Portrait profile={profile} />

@@ -18,6 +18,7 @@ import { z } from "zod";
 import {
   fetchProfile,
   decodeProfileCopy,
+  defaultHomepageLabels,
   encodeProfileCopy,
   fetchAcademics,
   fetchWorkExperience,
@@ -93,6 +94,7 @@ export function ProfileForm() {
         bio: data.bio || "",
         hero_intro: data.hero_intro,
         cv_summary: data.cv_summary,
+        homepage_labels: data.homepage_labels,
         rolesText: rolesText || "",
         email: data.email || "",
         phone: data.phone || "",
@@ -211,6 +213,36 @@ export function ProfileForm() {
         <Field label="CV summary" full>
           <Textarea value={form.cv_summary || ""} onChange={(v) => setForm((f) => ({ ...f, cv_summary: v.slice(0, 650) }))} />
         </Field>
+        <details className="md:col-span-2 rounded-xl border border-border p-4">
+          <summary className="cursor-pointer font-semibold">Homepage labels and buttons</summary>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {(Object.entries({
+  "brand": "Navigation brand",
+  "navHome": "Home navigation label",
+  "navEducation": "Education navigation label",
+  "navSkills": "Skills navigation label",
+  "navExperience": "Experience navigation label",
+  "navProjects": "Projects navigation label",
+  "navContact": "Contact navigation label",
+  "heroTagline": "Tagline above your name",
+  "projectsButton": "Explore projects button",
+  "cvButton": "View CV button",
+  "aboutButton": "More about me label",
+  "portraitHint": "Portrait interaction hint",
+  "assistantButton": "Assistant button and title"
+}) as [keyof typeof defaultHomepageLabels, string][]).map(([key, label]) => (
+              <Field key={key} label={label}>
+                <Input
+                  value={form.homepage_labels?.[key] ?? defaultHomepageLabels[key]}
+                  onChange={(value) => setForm((current) => ({
+                    ...current,
+                    homepage_labels: { ...current.homepage_labels, [key]: value.slice(0, 100) },
+                  }))}
+                />
+              </Field>
+            ))}
+          </div>
+        </details>
         <Field label="More about me" full>
           <Textarea value={form.bio || ""} onChange={(v) => setForm((f) => ({ ...f, bio: v }))} />
         </Field>
