@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -8,10 +8,17 @@ export function PortfolioAssistant() {
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [source, setSource] = useState("");
+  const [sent, setSent] = useState("");
+  const inFlight = useRef(false);
 
   async function ask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy || !question.trim()) return;
+    if (inFlight.current || !question.trim()) return;
+
+    inFlight.current = true;
+    setSent(question.trim());
+    setSource("");
 
     setBusy(true);
     setAnswer("");
@@ -29,9 +36,11 @@ export function PortfolioAssistant() {
         return;
       }
       setAnswer(result.answer);
+      setSource(result.source === "groq" ? "Groq" : result.source === "portfolio" ? "Portfolio lookup" : "");
     } catch {
       setError("The assistant could not reply. Try again in a moment.");
     } finally {
+      inFlight.current = false;
       setBusy(false);
     }
   }
@@ -48,18 +57,31 @@ export function PortfolioAssistant() {
             Ask about Salman’s projects, skills, education, or work experience.
           </DialogDescription>
         </DialogHeader>
-        <form className="assistant-form" onSubmit={ask}>
-          <label className="sr-only" htmlFor="portfolio-question">Your question</label>
-          <textarea id="portfolio-question" rows={1} maxLength={500} required value={question}
+        <div className="assistant-transcript" role="log" aria-label="Conversation" aria-live="polite">
+          {sent ? <p className="assistant-question"><span>You</span>{sent}</p> : <p className="assistant-empty">Try asking about Salman’s AI projects.</p>}
+          {(busy || answer || error) && (
+            <div className="assistant-reply">
+              <p className="assistant-reply-label">{source ? "Assistant · " + source : "Assistant"}</p>
+              <p className="whitespace-pre-wrap">{busy ? "Looking through the portfolio…" : error || answer}</p>
+            </div>
+          )}
+        </div>
+        <form className="assistant-composer" onSubmit={ask}>
+          <label className="sr-only" htmlFor="portfolio-question">Your message</label>
+          <textarea id="portfolio-question" rows={2} maxLength={500} required value={question}
             onChange={(event) => setQuestion(event.target.value)}
-            placeholder="What machine learning projects has Salman built?"
-            className="rounded-lg border border-input bg-background p-3 text-sm" />
+            onKeyDown={(event) => {
+              if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+              event.preventDefault();
+              if (!event.repeat) event.currentTarget.form?.requestSubmit();
+            }}
+            placeholder="Ask about Salman…" aria-describedby="assistant-shortcuts" />
           <button type="submit" disabled={busy || !question.trim()}
-            className="assistant-submit justify-self-start rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50">
-            {busy ? "Getting an answer." : "Ask"}
+            className="assistant-submit rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50">
+            Send
           </button>
+          <p id="assistant-shortcuts">Enter to send · Shift + Enter for a new line</p>
         </form>
-        <div role="status" className="assistant-answer whitespace-pre-wrap text-sm" tabIndex={error || answer ? 0 : undefined}>{error || answer}</div>
         <Link to="/cv" className="text-sm underline">View CV</Link>
       </DialogContent>
     </Dialog>

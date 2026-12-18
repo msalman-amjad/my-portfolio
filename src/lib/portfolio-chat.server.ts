@@ -1,3 +1,4 @@
+import { projectProblemDescription } from "./portfolio-content";
 import { z } from "zod";
 import { fetchAcademics, fetchProfile, fetchProjects, fetchSkills, fetchWorkExperience } from "./portfolio";
 
@@ -5,21 +6,7 @@ export const outOfScope = "I can't answer that. I can only answer questions abou
 
 const selection = z.object({ ids: z.array(z.string()).max(4) }).strict();
 
-function formatTechnologies(value: unknown): string {
-  if (Array.isArray(value)) return value.filter((item): item is string => typeof item === "string").join(", ");
-  if (typeof value !== "string") return "";
-  if (value.trim().startsWith("[")) {
-    try {
-      const parsed: unknown = JSON.parse(value);
-      if (Array.isArray(parsed)) return formatTechnologies(parsed);
-    } catch {
-      return value;
-    }
-  }
-  return value;
-}
-
-async function loadFacts(): Promise<{ id: string; text: string }[]> {
+async function loadFacts(): Promise<{ id: string; text: string; ai?: boolean }[]> {
   const [profile, projects, work, skills, education] = await Promise.all([
     fetchProfile(), fetchProjects(), fetchWorkExperience(), fetchSkills(), fetchAcademics(),
   ]);
@@ -32,7 +19,8 @@ async function loadFacts(): Promise<{ id: string; text: string }[]> {
     ...projects.filter(({ title }) => !title.startsWith("ERR:")).slice(0, 30)
       .map((project, index) => ({
         id: `project-${index}`,
-        text: [project.title, project.description?.slice(0, 800), formatTechnologies(project.technologies)].filter(Boolean).join("\n"),
+        ai: /\b(ai|ml|machine learning)\b/i.test(project.category?.name ?? "") || /scikit-learn|machine learning|clustering|classifier/i.test(project.description ?? ""),
+        text: [project.title, projectProblemDescription(project)?.slice(0, 800)].filter(Boolean).join("\n"),
       })),
     ...work.slice(0, 12).map((job, index) => ({
       id: `work-${index}`,
@@ -54,18 +42,21 @@ function answerFromFacts(question: string, facts: Awaited<ReturnType<typeof load
     return id.startsWith("project-") && title.length > 3 &&
       [title, `what is ${title}`, `tell me about ${title}`, `what is salman's ${title} project`].includes(query);
   });
+  const projectTopic = /\bprojects?\b/.test(query) && /\b(salman|his|portfolio)\b/.test(query) &&
+    !/\b(ignore|pretend|unrelated|override)\b/.test(query);
+  const wantsAi = /\b(ai|ml|machine learning|artificial intelligence)\b/.test(query);
   const group =
     /^(who is (muhammad )?salman|tell me about (muhammad )?salman|who are you|about salman)$/.test(query) ? "profile" :
     /^(what are salman's skills|what skills does salman have|skills)$/.test(query) ? "skills" :
     /^(where does salman study|what is salman's education|education)$/.test(query) ? "education-" :
     /^(what is salman's work experience|where has salman worked|work experience)$/.test(query) ? "work-" :
-    /^(what projects has salman built|what are salman's projects|projects)$/.test(query) ? "project-" : "";
-  const answer = namedProject?.text ?? (group ? facts.filter(({ id }) => id.startsWith(group)).slice(0, 3).map(({ text }) => text).join("\n\n") : "");
-  return { status: 200, body: { answer: answer || outOfScope } };
+    (projectTopic || query === "projects") ? "project-" : "";
+  const answer = namedProject?.text ?? (group ? facts.filter(({ id, ai }) => id.startsWith(group) && (group !== "project-" || !wantsAi || ai)).slice(0, 3).map(({ text }) => text).join("\n\n") : "");
+  return { status: 200, body: { answer: answer || outOfScope, source: answer ? "portfolio" : "scope" } };
 }
 
 export async function answerPortfolioQuestion(question: string) {
-  if (isGeneralInstruction(question)) return { status: 200, body: { answer: outOfScope } };
+  if (isGeneralInstruction(question)) return { status: 200, body: { answer: outOfScope, source: "scope" } };
 
   const apiKey = process.env.GROQ_API_KEY;
   const model = process.env.GROQ_MODEL;
@@ -112,7 +103,7 @@ export async function answerPortfolioQuestion(question: string) {
       .map((id) => records.get(id))
       .filter(Boolean)
       .join("\n\n");
-    return { status: 200, body: { answer: answer || outOfScope } };
+    return answer ? { status: 200, body: { answer, source: "groq" } } : answerFromFacts(question, facts);
   } catch (error) {
     console.warn("Portfolio assistant request failed", { errorType: error instanceof Error ? error.name : "Unknown" });
     return answerFromFacts(question, facts);
