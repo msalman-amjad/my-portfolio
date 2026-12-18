@@ -10,6 +10,7 @@ import {
 import { Loader2, Printer, ArrowLeft } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { format } from "date-fns";
+import { projectProblemDescription, technicalSkills } from "@/lib/portfolio-content";
 
 export const Route = createFileRoute("/cv")({
   head: () => ({
@@ -26,13 +27,7 @@ export const Route = createFileRoute("/cv")({
   component: CVPage,
 });
 
-const technicalSkills = [
-  ["Programming Languages", "C++, Python, JavaScript, SQL"],
-  ["Web Development", "React, Next.js, MERN Stack, Tailwind CSS, FastAPI, Payload CMS"],
-  ["Machine Learning Libraries", "NumPy, pandas, scikit-learn, Matplotlib"],
-  ["Databases and Deployment", "PostgreSQL, SQL Server, Supabase, Vercel, Render"],
-  ["Core Skills", "Data Structures and Algorithms, Object-Oriented Programming (OOP), Software Architecture, Requirements Engineering"],
-];
+
 
 function CVPage() {
   const { data: profile } = useSuspenseQuery({ queryKey: ["profile"], queryFn: fetchProfile });
@@ -159,36 +154,6 @@ function CVPage() {
             </ul>
           </section>
 
-          {/* Projects - only featured entries */}
-          {featuredProjects.length > 0 && (
-            <section className="mb-4 print:break-inside-avoid">
-              <h3 className="text-lg font-bold text-neutral-900 uppercase tracking-wider mb-2 border-b border-neutral-200 pb-1">
-                Projects
-              </h3>
-              <div className="space-y-3">
-                {featuredProjects.map((proj) => (
-                  <div
-                    key={proj?.id}
-                    className="flex flex-row justify-between gap-4 print:break-inside-avoid mb-2"
-                  >
-                    <div className="flex-1 min-w-0">
-                      <div className="flex justify-between items-start">
-                        <h4 className="text-base font-bold text-neutral-800 break-words">
-                          {proj?.title ?? ""}
-                        </h4>
-                      </div>
-                      {(proj?.cv_description || proj?.description) && (
-                        <p className="text-sm text-neutral-700 leading-relaxed whitespace-pre-line break-words">
-                          {proj.cv_description || proj.description}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
           {/* Work Experience - only featured entries */}
           {featuredWork.length > 0 && (
             <section className="mb-4 print:break-inside-avoid">
@@ -224,6 +189,38 @@ function CVPage() {
               </div>
             </section>
           )}
+
+          {/* Projects - only featured entries */}
+          {featuredProjects.length > 0 && (
+            <section className="mb-4 print:break-inside-avoid">
+              <h3 className="text-lg font-bold text-neutral-900 uppercase tracking-wider mb-2 border-b border-neutral-200 pb-1">
+                Projects
+              </h3>
+              <div className="space-y-3">
+                {featuredProjects.map((proj) => (
+                  <div
+                    key={proj?.id}
+                    className="flex flex-row justify-between gap-4 print:break-inside-avoid mb-2"
+                  >
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-start">
+                        <h4 className="text-base font-bold text-neutral-800 break-words">
+                          {proj?.title ?? ""}
+                        </h4>
+                      </div>
+                      {(proj?.cv_description || proj?.description) && (
+                        <p className="text-sm text-neutral-700 leading-relaxed whitespace-pre-line break-words">
+                          {proj.cv_description || projectProblemDescription(proj)}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+
 
 
 

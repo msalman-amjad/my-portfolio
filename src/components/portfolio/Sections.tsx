@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import type { Academic, Project, Skill, WorkExperience } from "@/lib/portfolio";
 import { Input } from "@/components/ui/input";
+import { projectProblemDescription, technicalSkills } from "@/lib/portfolio-content";
 
 function useSectionReveal() {
   const ref = useRef<HTMLElement>(null);
@@ -154,7 +155,11 @@ export const WorkExperienceSection = memo(function WorkExperienceSection({
 
 export const SkillsSection = memo(function SkillsSection({ skills }: { skills: Skill[] }) {
   const reveal = useSectionReveal();
-  if (!skills || skills.length === 0) return null;
+  const skillNames = Array.from(new Map(
+    [...technicalSkills.flatMap(([, names]) => names.split(", ")), ...(skills ?? []).map(({ name }) => name)]
+      .filter(Boolean)
+      .map((name) => [name.trim().toLowerCase(), name.trim()] as const),
+  ).values());
   return (
     <section ref={reveal} id="skills" className="py-24 studio-skills-section scroll-section">
       <div className="mx-auto max-w-5xl px-4">
@@ -164,13 +169,13 @@ export const SkillsSection = memo(function SkillsSection({ skills }: { skills: S
           subtitle="The technologies I reach for to ship great products."
         />
         <div className="studio-skills">
-          {skills.map((s) => (
+          {skillNames.map((name) => (
             <span
-              key={s.id}
+              key={name}
               className="studio-skill"
             >
               <Sparkles className="h-3.5 w-3.5 opacity-70" />
-              <span className="min-w-0">{s.name}</span>
+              <span className="min-w-0">{name}</span>
             </span>
           ))}
         </div>
@@ -220,27 +225,6 @@ export const LanguagesSection = memo(function LanguagesSection({
     </section>
   );
 });
-
-const getTechArray = (tech: any): string[] => {
-  if (!tech) return [];
-  if (Array.isArray(tech)) return tech.map((s) => String(s).trim()).filter(Boolean);
-  if (typeof tech === "string") {
-    const trimmed = tech.trim();
-    if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
-      try {
-        const parsed = JSON.parse(trimmed);
-        if (Array.isArray(parsed)) return parsed.map((s) => String(s).trim()).filter(Boolean);
-      } catch {
-        // fall through to comma-split
-      }
-    }
-    return trimmed
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
-  }
-  return [];
-};
 
 /** Ensures a URL has an http/https scheme so it routes externally. */
 const formatExternalUrl = (url: string | null | undefined): string => {
@@ -338,19 +322,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                   <h3 className="text-xl font-bold group-hover:text-primary transition-colors">
                     {p.title}
                   </h3>
-                  <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{p.description}</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {getTechArray(p.technologies)
-                      .slice(0, 4)
-                      .map((t) => (
-                        <span
-                          key={t}
-                          className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                  </div>
+                  <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{projectProblemDescription(p)}</p>
                   <div className="mt-4 flex items-center gap-3 text-xs">
                     {p.live_url && (
                       <span className="inline-flex items-center gap-1 text-primary">
@@ -505,18 +477,8 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             <h3 className="text-2xl font-bold md:text-3xl">{project.title}</h3>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
-            {getTechArray(project.technologies).map((t) => (
-              <span
-                key={t}
-                className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
 
-          <p className="whitespace-pre-line leading-relaxed text-sm">{project.description}</p>
+          <p className="whitespace-pre-line leading-relaxed text-sm">{projectProblemDescription(project)}</p>
 
           {/* ── LinkedIn Walkthrough Video Link ──────────────────────────── */}
           {project.linkedin_video_url && (
